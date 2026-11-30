@@ -11,3 +11,7 @@ rna	Kremer 2017	10	48	Fibroblasts	Kremer LS, et al. Nat Commun. 2017;8:15824. PM
 rna	Yepez 2022	16	205	Fibroblasts	Yepez VA, et al. Genome Med. 2022;14:38. PMID 35379322	A genetic diagnosis was established for 16% of the 205 WES-inconclusive cases.
 rna	Murdock 2021	12	115	Blood or fibroblasts	Murdock DR, et al. J Clin Invest. 2021;131:e141500. PMID 33001864	The transcriptome-directed approach resulted in a diagnostic rate of 12% across the entire cohort
 rna	Fresard 2019	7.5	94	Blood	Fresard L, et al. Nat Med. 2019;25:911-919. PMID 31160820	RNA-seq yields a 7.5% diagnostic rate, and an additional 16.7% with improved candidate gene resolution.
+tissue	Whole blood	70.6	 	Blood	Fresard L, et al. Nat Med. 2019;25:911-919. PMID 31160820	When broadly considering disease genes from the Online Mendelian Inheritance in Man (OMIM) database, we observed 70.6% were expressed in blood
+tissue	Cultured fibroblasts	60	 	Fibroblasts	Yepez VA, et al. Genome Med. 2022;14:38. PMID 35379322	We detected on average 12,500 genes per sample including around 60% of all disease genes
+tissue2	Muscle	89	132	Muscle	Gonorazky HD, et al. Am J Hum Genet. 2019;104:466-483. PMID 30827497	89% of 132 genes from the neuromuscular panel are expressed at >1 RPKM in skeletal muscle, but only 53% of the 132 genes reach this level in blood.
+tissue2	Whole blood	53	132	Blood	Gonorazky HD, et al. Am J Hum Genet. 2019;104:466-483. PMID 30827497	(as above)

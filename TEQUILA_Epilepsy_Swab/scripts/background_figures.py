@@ -3,9 +3,10 @@
 
   lit_testing   share of people with epilepsy given a genetic diagnosis, by test (gene panel, exome, genome)
   lit_rnaseq    extra diagnoses from RNA sequencing after uninformative DNA testing, by study, coloured by tissue
+  lit_tissue    disease genes expressed in blood and fibroblasts; neuromuscular panel genes in muscle and blood
 
 Input: public_data/background_literature.tsv (every number with its source and a quote). Outputs (--outdir):
-lit_testing.{pdf,png}, lit_rnaseq.{pdf,png}.
+lit_testing, lit_rnaseq, lit_tissue (.pdf, .png).
 """
 import argparse
 import csv
@@ -77,6 +78,35 @@ def literature(lit_tsv, outdir):
                   frameon=False, fontsize=9, loc="upper right", title="Tissue sequenced", title_fontsize=9)
         classic(ax)
         save(fig, os.path.join(outdir, "lit_rnaseq"))
+    tissue(rows, outdir)
+
+
+def tissue(rows, outdir):
+    """(a) share of disease genes expressed in blood and fibroblasts; (b) neuromuscular panel genes in muscle vs
+    blood: each panel from one study, so the gene sets differ between panels."""
+    a = [r for r in rows if r["figure"] == "tissue"]
+    b = [r for r in rows if r["figure"] == "tissue2"]
+    if not a and not b:
+        return
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 4.4))
+    fig.subplots_adjust(left=0.11, right=0.98, top=0.82, bottom=0.14, wspace=0.45)
+    for ax, rr, ttl in ((axes[0], a, "a  Disease genes (OMIM)\n    expressed in the tissue"),
+                        (axes[1], b, "b  Neuromuscular panel genes\n    expressed (> 1 RPKM)")):
+        x = np.arange(len(rr))
+        v = [float(r["value"]) for r in rr]
+        ax.bar(x, v, width=0.6, color=[TISSUE_COLORS.get(r["tissue"], CLINICAL) for r in rr])
+        for xi, vi, r in zip(x, v, rr):
+            approx = "~" if "around" in r.get("quote", "") else ""   # the source gives an approximate value
+            ax.text(xi, vi + 1.5, approx + ("{:g}%".format(vi) if vi % 1 else "{:.0f}%".format(vi)), ha="center",
+                    va="bottom", fontsize=10)
+        ax.set_xticks(x)
+        ax.set_xticklabels([r["label"].replace("Cultured fibroblasts", "Cultured\nfibroblasts") for r in rr],
+                           fontsize=9.5)
+        ax.set_ylim(0, 100)
+        ax.set_ylabel("% of genes")
+        ax.set_title(ttl, loc="left", fontsize=10, fontweight="bold")
+        classic(ax)
+    save(fig, os.path.join(outdir, "lit_tissue"))
 
 
 def main():
