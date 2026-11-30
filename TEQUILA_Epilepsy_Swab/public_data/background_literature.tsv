@@ -1,25 +1,24 @@
 # Numbers for the background slides (scripts/background_figures.py). Every value was read in the source (abstract or
 # full text) in 2026-11, see the quote column. One row per bar; bars with the same figure + panel form one panel.
-figure	panel	panel_title	label	value	n	color	source	quote
-testing	a	Meta-analysis of 154 studies: yield among people tested with each method	Chromosomal\nmicroarray	9		#708090	Sheidley 2022	(as above)
-testing	a	Meta-analysis of 154 studies: yield among people tested with each method	Gene panel	19		#708090	Sheidley BR, et al. Epilepsia. 2022;63:375-387. PMID 34893972	The overall diagnostic yield across all test modalities was 17%, with the highest yield for GS (48%), followed by ES (24%), MGP (19%), and CGH/CMA (9%).
-testing	a	Meta-analysis of 154 studies: yield among people tested with each method	Exome	24		#708090	Sheidley 2022	(as above)
-testing	a	Meta-analysis of 154 studies: yield among people tested with each method	Genome	48		#708090	Sheidley 2022	(as above)
-testing	b	Population cohort, 333 children with seizures before 3 years	< 6 months	45.9	74	#6A3D9A	Symonds JD, et al. Brain. 2019;142:2303-2318. PMID 31302675	Table 6: diagnostic yield by age at seizure onset: <6 months 34/74 (45.9%)
-testing	b	Population cohort, 333 children with seizures before 3 years	6-12 months	24.7	89	#6A3D9A	Symonds 2019	Table 6: 6-12 months 22/89 (24.7%)
-testing	b	Population cohort, 333 children with seizures before 3 years	12-24 months	14.5	117	#6A3D9A	Symonds 2019	Table 6: 12-24 months 17/117 (14.5%)
-testing	b	Population cohort, 333 children with seizures before 3 years	24-36 months	13.2	53	#6A3D9A	Symonds 2019	Table 6: 24-36 months 7/53 (13.2%)
-vus	a	Clinical epilepsy gene-panel test: 8,267 people without a diagnosis	At least one VUS	75	8267	#B2182B	Truty R, et al. Epilepsia Open. 2019;4:397-408. PMID 31440721	among 8267 individuals without a PosMD, 75% had a VUS in at least one strong evidence gene
-vus	a	Clinical epilepsy gene-panel test: 8,267 people without a diagnosis	No VUS	25	8267	#BDBDBD	Truty 2019	(100% - 75%)
-vus	b	Splice-disrupting de novo variants in children with developmental disorders	Canonical splice site (±1, ±2)	73		#08519C	Lord J, et al. Genome Res. 2019;29:159-170. PMID 30587507	we estimate that 73% (95% CI: 60%-82%) ... occur within the CSS, whereas 27% (95% CI: 18%-39%) are in noncanonical, near-splice positions
-vus	b	Splice-disrupting de novo variants in children with developmental disorders	Nearby, non-canonical	27		#6BAED6	Lord 2019	(as above)
-rna	a	Extra diagnoses after DNA testing found no cause	Muscle disease\nmuscle (Cummings 2017)	35	50	#B2182B	Cummings BB, et al. Sci Transl Med. 2017;9:eaal5209. PMID 28424332	RNA-seq allowed the diagnosis of 17 previously unsolved families, yielding an overall diagnosis rate of 35%
-rna	a	Extra diagnoses after DNA testing found no cause	Neuromuscular\nmuscle (Gonorazky 2019)	36	25	#B2182B	Gonorazky HD, et al. Am J Hum Genet. 2019;104:466-483. PMID 30827497	We examined a cohort of 25 exome and/or panel 'negative' cases and provided genetic resolution in 36% (9/25).
-rna	a	Extra diagnoses after DNA testing found no cause	Mitochondrial\nfibroblasts (Kremer 2017)	10	48	#EC7B02	Kremer LS, et al. Nat Commun. 2017;8:15824. PMID 28604674	transcriptome sequencing to molecularly diagnose 10% (5 of 48) of mitochondriopathy patients
-rna	a	Extra diagnoses after DNA testing found no cause	Mitochondrial\nfibroblasts (Yépez 2022)	16	205	#EC7B02	Yepez VA, et al. Genome Med. 2022;14:38. PMID 35379322	A genetic diagnosis was established for 16% of the 205 WES-inconclusive cases.
-rna	a	Extra diagnoses after DNA testing found no cause	Mixed, 46% neurological\nblood/fibroblasts (Murdock 2021)	12	115	#8E7CC3	Murdock DR, et al. J Clin Invest. 2021;131:e141500. PMID 33001864	12% (14 of 115; 95% CI, 7%-19%); 46%, n = 53 had a primary neurologic phenotype
-rna	a	Extra diagnoses after DNA testing found no cause	Mixed, 43% neurological\nblood (Frésard 2019)	7.5	94	#3188BD	Fresard L, et al. Nat Med. 2019;25:911-919. PMID 31160820	RNA-seq yields a 7.5% diagnostic rate; neurology (n=40) of 94
-tissue	a	Blood (Frésard 2019)	3,766 OMIM\ndisease genes	70.6	3766	#3188BD	Fresard 2019	When broadly considering disease genes from the OMIM database (n=3,766 genes), we observed 70.6% were expressed in blood
-tissue	a	Blood (Frésard 2019)	284 neurological\ndisease genes	76	284	#3188BD	Fresard 2019	a curated list of neurology disease genes (n=284), 76% were expressed
-tissue	b	132 neuromuscular panel genes, > 1 RPKM (Gonorazky 2019)	Muscle	89	132	#B2182B	Gonorazky 2019	89% of 132 genes from the neuromuscular panel are expressed at >1 RPKM in skeletal muscle, but only 53% of the 132 genes reach this level in blood.
-tissue	b	132 neuromuscular panel genes, > 1 RPKM (Gonorazky 2019)	Blood	53	132	#3188BD	Gonorazky 2019	(as above)
+figure	panel	panel_title	label	value	n	color	source	quote	barlabel
+testing	a	154 DNA-testing studies (meta-analysis)	Chromosomal\nmicroarray	9		#708090	Sheidley BR, et al. Epilepsia. 2022;63:375-387. PMID 34893972	The overall diagnostic yield across all test modalities was 17%, with the highest yield for GS (48%), followed by ES (24%), MGP (19%), and CGH/CMA (9%).	
+testing	a	154 DNA-testing studies (meta-analysis)	Gene panel	19		#708090	Sheidley 2022	(as above)	
+testing	a	154 DNA-testing studies (meta-analysis)	Exome	24		#708090	Sheidley 2022	(as above)	
+testing	a	154 DNA-testing studies (meta-analysis)	Genome	48		#708090	Sheidley 2022	(as above)	
+testing	b	333 children, first seizure before age 3	< 6 months	45.9	74	#6A3D9A	Symonds JD, et al. Brain. 2019;142:2303-2318. PMID 31302675	Table 6, age at presenting seizure: <6 months 34/74 (45.9%); DNA from whole blood, 104-gene panel or single-gene testing	34 of 74
+testing	b	333 children, first seizure before age 3	6-12 months	24.7	89	#6A3D9A	Symonds 2019	Table 6: 6-12 months 22/89 (24.7%)	22 of 89
+testing	b	333 children, first seizure before age 3	12-24 months	14.5	117	#6A3D9A	Symonds 2019	Table 6: 12-24 months 17/117 (14.5%)	17 of 117
+testing	b	333 children, first seizure before age 3	24-36 months	13.2	53	#6A3D9A	Symonds 2019	Table 6: 24-36 months 7/53 (13.2%)	7 of 53
+vus	a	Epilepsy DNA gene panel: 8,267 people without a diagnosis	At least one VUS	75	8267	#B2182B	Truty R, et al. Epilepsia Open. 2019;4:397-408. PMID 31440721	among 8267 individuals without a PosMD, 75% had a VUS in at least one strong evidence gene	
+vus	a	Epilepsy DNA gene panel: 8,267 people without a diagnosis	No VUS	25	8267	#BDBDBD	Truty 2019	(100% - 75%)	
+vus	b	DNA gene panels, all clinical areas: 1.69 million people	VUS only	31.7	1689845	#B2182B	Chen E, et al. JAMA Netw Open. 2023;6:e2339571. PMID 37878314	692 227 (41.0%) had at least 1 VUS and 535 385 (31.7%) had only VUS results	
+vus	b	DNA gene panels, all clinical areas: 1.69 million people	VUS and other results	9.3	1689845	#E6A0A0	Chen 2023	41.0% - 31.7%	
+vus	b	DNA gene panels, all clinical areas: 1.69 million people	No VUS	59	1689845	#BDBDBD	Chen 2023	100% - 41.0%	
+vus	c	Exome (DNA) of 7,833 parent-child trios: splice-disrupting variants	Nearby, non-canonical	27		#6BAED6	Lord J, et al. Genome Res. 2019;29:159-170. PMID 30587507	relative contributions of mutations at canonical dinucleotides (73%) and flanking noncanonical positions (27%); de novo mutations in dominant DD genes	
+vus	c	Exome (DNA) of 7,833 parent-child trios: splice-disrupting variants	Canonical splice site (±1, ±2)	73		#08519C	Lord 2019	(as above)	
+rna	a		Muscle disease\nmuscle (Cummings 2017)	35	50	#B2182B	Cummings BB, et al. Sci Transl Med. 2017;9:eaal5209. PMID 28424332	RNA-seq allowed the diagnosis of 17 previously unsolved families, yielding an overall diagnosis rate of 35%	17 of 50
+rna	a		Neuromuscular\nmuscle (Gonorazky 2019)	36	25	#B2182B	Gonorazky HD, et al. Am J Hum Genet. 2019;104:466-483. PMID 30827497	genetic resolution in 36% (9/25)	9 of 25
+rna	a		Mitochondrial\nfibroblasts (Kremer 2017)	10	48	#EC7B02	Kremer LS, et al. Nat Commun. 2017;8:15824. PMID 28604674	10% of undiagnosed mitochondriopathy patients (5 out of 48)	5 of 48
+rna	a		Mitochondrial\nfibroblasts (Yépez 2022)	16	205	#EC7B02	Yepez VA, et al. Genome Med. 2022;14:38. PMID 35379322	genetic diagnosis of 32 unsolved cases, representing 16% of the WES-inconclusive cohort	32 of 205
+rna	a		Mixed rare disease\nblood/fibroblasts (Murdock 2021)	12	115	#8E7CC3	Murdock DR, et al. J Clin Invest. 2021;131:e141500. PMID 33001864	RNA-seq led to an overall diagnostic rate of 12% (14 of 115)	14 of 115
+rna	a		Mixed rare disease\nblood (Frésard 2019)	7.5	80	#3188BD	Fresard L, et al. Nat Med. 2019;25:911-919. PMID 31160820	identify and validate the causal gene in 6/80 independent cases (7.5%)	6 of 80

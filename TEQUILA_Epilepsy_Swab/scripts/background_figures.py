@@ -19,7 +19,9 @@ plt.rcParams.update({
     "font.size": 10, "axes.labelsize": 10, "xtick.labelsize": 9, "ytick.labelsize": 9, "axes.linewidth": 0.8,
     "pdf.fonttype": 42, "savefig.facecolor": "white"})
 STACKED = {"vus"}
-PANEL_YLABEL = {("vus", "a"): "People (%)", ("vus", "b"): "Variants (%)"}
+PANEL_YLABEL = {("vus", "a"): "People (%)", ("vus", "b"): "People (%)", ("vus", "c"): "Variants (%)",
+                ("rna", "a"): "Diagnosed by RNA sequencing (%)"}
+XLABEL = {("testing", "b"): "Age at first seizure"}
 YLABEL = {"testing": "Genetic diagnosis (%)", "rna": "Extra diagnoses (%)",
           "tissue": "% of genes expressed"}
 
@@ -58,8 +60,7 @@ def draw(rows, fig_name, outdir):
             v = [float(r["value"]) for r in rr]
             ax.bar(x, v, width=0.62, color=[r["color"] for r in rr])
             for xi, r, vi in zip(x, rr, v):
-                lab = fmt(vi) + ("\nn = {:,}".format(int(r["n"])) if r["n"].strip() and fig_name in ("rna", "testing")
-                                 and r["panel"] != "a" or (fig_name == "rna" and r["n"].strip()) else "")
+                lab = fmt(vi) + ("\n" + r["barlabel"] if r.get("barlabel", "").strip() else "")
                 ax.text(xi, vi + 1.5, lab, ha="center", va="bottom", fontsize=9)
             ax.set_xticks(x)
             ax.set_xticklabels([r["label"].replace("\\n", "\n") for r in rr], fontsize=8.5,
@@ -67,8 +68,11 @@ def draw(rows, fig_name, outdir):
                                rotation_mode="anchor")
         ax.set_ylim(0, 100 if fig_name != "rna" else 50)
         ax.set_ylabel(PANEL_YLABEL.get((fig_name, p), YLABEL.get(fig_name, "%")))
+        if (fig_name, p) in XLABEL:
+            ax.set_xlabel(XLABEL[(fig_name, p)], fontsize=10)
         t = rr[0]["panel_title"]
-        ax.set_title("\n".join(_wrap(t, 34)), loc="left", fontsize=9.5, fontweight="bold")
+        if t:
+            ax.set_title("\n".join(_wrap(t, 44)), loc="left", fontsize=10, fontweight="bold")
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
     fig.savefig(os.path.join(outdir, "lit_{}.pdf".format(fig_name)), bbox_inches="tight")
