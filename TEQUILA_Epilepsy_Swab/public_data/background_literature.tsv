@@ -1,0 +1,13 @@
+# Numbers for the background slides (scripts/background_figures.py). Every value was read in the source in 2026-11
+# (abstract or full text); see the quote column. figure: testing = genetic testing yield in epilepsy; rna = extra
+# diagnoses from RNA sequencing after uninformative DNA testing.
+figure	label	value	n	tissue	source	quote
+testing	Gene panel	19		 	Sheidley BR, et al. Epilepsia. 2022;63:375-387. PMID 34893972	The overall diagnostic yield across all test modalities was 17%, with the highest yield for GS (48%), followed by ES (24%), MGP (19%), and CGH/CMA (9%).
+testing	Exome	24		 	Sheidley BR, et al. Epilepsia. 2022;63:375-387. PMID 34893972	(as above)
+testing	Genome	48		 	Sheidley BR, et al. Epilepsia. 2022;63:375-387. PMID 34893972	(as above)
+rna	Cummings 2017	35	50	Muscle	Cummings BB, et al. Sci Transl Med. 2017;9:eaal5209. PMID 28424332	RNA-seq allowed the diagnosis of 17 previously unsolved families, yielding an overall diagnosis rate of 35%
+rna	Gonorazky 2019	36	25	Muscle	Gonorazky HD, et al. Am J Hum Genet. 2019;104:466-483. PMID 30827497	We examined a cohort of 25 exome and/or panel 'negative' cases and provided genetic resolution in 36% (9/25).
+rna	Kremer 2017	10	48	Fibroblasts	Kremer LS, et al. Nat Commun. 2017;8:15824. PMID 28604674	transcriptome sequencing to molecularly diagnose 10% (5 of 48) of mitochondriopathy patients
+rna	Yepez 2022	16	205	Fibroblasts	Yepez VA, et al. Genome Med. 2022;14:38. PMID 35379322	A genetic diagnosis was established for 16% of the 205 WES-inconclusive cases.
+rna	Murdock 2021	12	115	Blood or fibroblasts	Murdock DR, et al. J Clin Invest. 2021;131:e141500. PMID 33001864	The transcriptome-directed approach resulted in a diagnostic rate of 12% across the entire cohort
+rna	Fresard 2019	7.5	94	Blood	Fresard L, et al. Nat Med. 2019;25:911-919. PMID 31160820	RNA-seq yields a 7.5% diagnostic rate, and an additional 16.7% with improved candidate gene resolution.

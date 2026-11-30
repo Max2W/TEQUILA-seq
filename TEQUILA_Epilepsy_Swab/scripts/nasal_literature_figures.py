@@ -293,8 +293,6 @@ def main():
         share = (pm >= 10).mean() * 100
         top = ax.get_ylim()[1]
         ax.set_ylim(0, top * 1.25)
-        ax.text(0.99, 0.50, "{:.0f}% of panel genes\n>= 10 CPM".format(share), transform=ax.transAxes,
-                fontsize=8, va="center", ha="right")
         ax.text(0.03, 0.40, "<= 0.01\n(incl. not\ndetected)", transform=ax.transAxes, fontsize=7, va="bottom",
                 color="#555555")
         for k, g in enumerate(targets):
