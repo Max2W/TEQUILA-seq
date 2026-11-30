@@ -19,7 +19,8 @@ plt.rcParams.update({
     "font.size": 10, "axes.labelsize": 10, "xtick.labelsize": 9, "ytick.labelsize": 9, "axes.linewidth": 0.8,
     "pdf.fonttype": 42, "savefig.facecolor": "white"})
 STACKED = {"vus"}
-YLABEL = {"testing": "Genetic diagnosis (%)", "vus": "% of people / variants", "rna": "Extra diagnoses (%)",
+PANEL_YLABEL = {("vus", "a"): "People (%)", ("vus", "b"): "Variants (%)"}
+YLABEL = {"testing": "Genetic diagnosis (%)", "rna": "Extra diagnoses (%)",
           "tissue": "% of genes expressed"}
 
 
@@ -65,7 +66,7 @@ def draw(rows, fig_name, outdir):
                                rotation=0 if len(rr) <= 4 else 30, ha="center" if len(rr) <= 4 else "right",
                                rotation_mode="anchor")
         ax.set_ylim(0, 100 if fig_name != "rna" else 50)
-        ax.set_ylabel(YLABEL.get(fig_name, "%"))
+        ax.set_ylabel(PANEL_YLABEL.get((fig_name, p), YLABEL.get(fig_name, "%")))
         t = rr[0]["panel_title"]
         ax.set_title("\n".join(_wrap(t, 34)), loc="left", fontsize=9.5, fontweight="bold")
         for side in ("top", "right"):
