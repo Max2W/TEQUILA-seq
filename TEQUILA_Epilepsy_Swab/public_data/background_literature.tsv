@@ -22,8 +22,3 @@ tissue	a	Blood (Frésard 2019)	3,766 OMIM\ndisease genes	70.6	3766	#3188BD	Fresa
 tissue	a	Blood (Frésard 2019)	284 neurological\ndisease genes	76	284	#3188BD	Fresard 2019	a curated list of neurology disease genes (n=284), 76% were expressed
 tissue	b	132 neuromuscular panel genes, > 1 RPKM (Gonorazky 2019)	Muscle	89	132	#B2182B	Gonorazky 2019	89% of 132 genes from the neuromuscular panel are expressed at >1 RPKM in skeletal muscle, but only 53% of the 132 genes reach this level in blood.
 tissue	b	132 neuromuscular panel genes, > 1 RPKM (Gonorazky 2019)	Blood	53	132	#3188BD	Gonorazky 2019	(as above)
-tissue	c	Our 634 epilepsy panel genes, median >= 10 TPM	Brain cortex	69	634	#2B2B2B	this study: GTEx v8 and GEO, scripts/panel_atlas_figures.py	percent_ge10 Brain cortex 68.8
-tissue	c	Our 634 epilepsy panel genes, median >= 10 TPM	Fibroblasts	65	634	#EC7B02	this study	percent_ge10 Cultured fibroblasts 65.0
-tissue	c	Our 634 epilepsy panel genes, median >= 10 TPM	Whole blood	62	634	#3188BD	this study	percent_ge10 Whole blood (PAXgene) 61.5
-vus	c	Our patient list: splice-site or intronic variants	STXBP1\n10 of 51	19.6	51	#8E44AD	this study: patient variant list (variant_types.tsv)	Splice site / intronic 10 of 51 distinct STXBP1 variants
-vus	c	Our patient list: splice-site or intronic variants	SYNGAP1\n5 of 38	13.2	38	#8E44AD	this study	Splice site / intronic 5 of 38 distinct SYNGAP1 variants
