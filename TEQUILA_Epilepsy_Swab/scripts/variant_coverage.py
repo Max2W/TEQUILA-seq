@@ -363,30 +363,36 @@ def types_figure(genes, variants, models, out):
         rows.append((g, "entries", "", entries))
         for side in ("top", "right", "left"):
             axb.spines[side].set_visible(False)
-        # positions along the canonical transcript, 5' to 3'
+        # positions on the gene (pre-mRNA): exons as boxes (coding part tall, UTR short), introns as a line,
+        # introns shortened; 5' to 3' left to right; intronic variants sit in their intron
         m = models[g]
-        cm = CdnaMap(m)
-        pos = {x: i for i, x in enumerate(cm.tx)}
-        L = len(cm.tx)
-        exons = m["exons"] if m["strand"] == "+" else m["exons"][::-1]
-        start = 0
-        for k, (a, b) in enumerate(exons):
-            ln = b - a + 1
-            axl.add_patch(Rectangle((start, -0.12), ln, 0.24, color="#D0D7DE" if k % 2 else "#AEB8C2", lw=0))
-            start += ln
-        axl.add_patch(Rectangle((cm.c1, -0.2), cm.cds_len, 0.4, fill=False, edgecolor="#333333", lw=0.8))
+        shrink = IntronShrink(m["exons"], intron_fraction=0.4)
+        flip = m["strand"] == "-"
+        X = lambda gpos: float(1 - shrink(gpos) if flip else shrink(gpos))  # noqa: E731
+        axl.plot([0, 1], [0, 0], color="#333333", lw=0.8, zorder=1)
+        for a_, b_ in m["exons"]:
+            cuts = sorted({a_, b_ + 1} | {c for cs, ce in m["cds"] for c in (cs, ce + 1) if a_ < c <= b_})
+            for u, w in zip(cuts, cuts[1:]):
+                in_cds = any(cs <= u and w - 1 <= ce for cs, ce in m["cds"])
+                h = 0.32 if in_cds else 0.16
+                x1, x2 = sorted((X(u), X(w)))
+                axl.add_patch(Rectangle((x1, -h / 2), max(x2 - x1, 0.0015), h, facecolor="#8C9AA8",
+                                        edgecolor="#333333", lw=0.4, zorder=2))
         ymax = max(v["n_listed"] for v in vs)
         for v in vs:
-            x = pos.get(v["anchor"][0], 0)
-            y = 0.35 + 0.65 * v["n_listed"] / ymax
-            axl.plot([x, x], [0.2, y], color="#999999", lw=0.6, zorder=1)
-            axl.scatter(x, y, s=22, color=CONSEQ_COLORS[v["consequence"]], edgecolor="black", lw=0.3, zorder=2)
-        axl.set_xlim(-L * 0.01, L * 1.01)
+            x = X(v["g_start"])
+            y = 0.45 + 0.55 * v["n_listed"] / ymax
+            axl.plot([x, x], [0.17, y], color="#999999", lw=0.6, zorder=1)
+            axl.scatter(x, y, s=22, color=CONSEQ_COLORS[v["consequence"]], edgecolor="black", lw=0.3, zorder=3)
+        axl.set_xlim(-0.01, 1.01)
         axl.set_ylim(-0.3, 1.1)
         axl.set_yticks([])
-        axl.set_xlabel("Position along the canonical transcript (nt, 5' to 3'); exons alternate grey, box = coding "
-                       "sequence; stem height = times listed (max {})".format(ymax), fontsize=8)
-        for side in ("top", "right", "left"):
+        axl.set_xticks([])
+        axl.text(0, -0.28, "5'", fontsize=8, ha="center", va="top")
+        axl.text(1, -0.28, "3'", fontsize=8, ha="center", va="top")
+        axl.set_xlabel("{} gene, 5' to 3' ({} exons; tall boxes: coding sequence; introns shortened); stem height: "
+                       "times listed (max {})".format(g, len(m["exons"]), ymax), fontsize=8, labelpad=12)
+        for side in ("top", "right", "left", "bottom"):
             axl.spines[side].set_visible(False)
     handles = [Rectangle((0, 0), 1, 1, color=CONSEQ_COLORS[k]) for k in order]
     fig.legend(handles, order, loc="lower center", ncol=len(order), frameon=False, fontsize=8.5,

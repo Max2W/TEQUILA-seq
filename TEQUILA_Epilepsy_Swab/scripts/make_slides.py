@@ -1928,8 +1928,7 @@ def story(args):
                 eff.append("adds a premature stop codon (predicted NMD)")
             title = "{} is {} in {} of reads".format(what, "included" if is_ce else "used", fmt_range(lv, 0, True)) \
                 if lv else what
-            if eff:
-                title += "; it " + " and ".join(eff)
+            # no reading-frame or NMD claim in the title: the effect is a prediction (see the events table)
             s = D.slide(title, size=24)
             annot = d.get("annotation") or "GENCODE"
             cls = d.get("event_class", "")
@@ -1944,10 +1943,9 @@ def story(args):
                     " ({} other event(s) failed it)".format(rm) if rm not in ("", "0") else "")]
             D.figure(s, q, items,
                 size=13, note="SE = skipped exon, A5SS / A3SS = alternative 5' / 3' splice site (rMATS names). {} = {} "
-                              "reads / {} reads (>= 20 reads); error bars: Wilson 95% CI. Junction check: unannotated "
+                              "reads / {} reads (>= 20 reads). Junction check: unannotated "
                               "junctions need a GT-AG, GC-AG or AT-AC motif and must not lie within 20 nt of a junction "
-                              "with twice the reads. Isoforms drawn 5' to 3'. Effect predicted on the canonical ORF; NMD "
-                              "not tested.".format(
+                              "with twice the reads. Isoforms drawn 5' to 3'.".format(
                                   "Inclusion" if is_ce else "Usage",
                                   "inclusion junction" if is_ce else "alternative junction",
                                   "inclusion or skipping junction" if is_ce else "alternative or canonical junction"))

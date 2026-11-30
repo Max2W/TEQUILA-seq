@@ -80,8 +80,8 @@ def martorella(args):
     if args.our_rin and os.path.exists(args.our_rin):
         ours = [float(r["RIN"]) for r in csv.DictReader(open(args.our_rin), delimiter="\t") if r.get("RIN")]
 
-    fig, axes = plt.subplots(1, 3, figsize=(12.3, 3.6), gridspec_kw={"width_ratios": [1.2, 1, 1]})
-    fig.subplots_adjust(left=0.06, right=0.99, top=0.88, bottom=0.3, wspace=0.42)
+    fig, axes = plt.subplots(1, 2, figsize=(9.0, 3.6), gridspec_kw={"width_ratios": [1.2, 1]})
+    fig.subplots_adjust(left=0.08, right=0.99, top=0.88, bottom=0.3, wspace=0.35)
     ax = axes[0]
     names = [n for n, _ in rin] + (["This pilot (buccal swabs)"] if ours else [])
     vals = [v for _, v in rin] + ([float(np.mean(ours))] if ours else [])
@@ -92,8 +92,6 @@ def martorella(args):
                    ours, s=12, color="black", zorder=3)
     for i, v in enumerate(vals):
         ax.text(i, v + 0.2, "{:.1f}".format(v), ha="center", va="bottom", fontsize=8)
-    ax.axhline(7, color="#C00000", linewidth=0.8, linestyle="--")
-    ax.text(len(vals) - 0.5, 7.15, "RIN 7", color="#C00000", fontsize=8, ha="right", va="bottom")
     ax.set_ylim(0, 10.5)
     ax.set_ylabel("RNA integrity number (mean)")
     ax.set_xticks(range(len(vals)))
@@ -101,21 +99,6 @@ def martorella(args):
     ax.set_title("a", loc="left", fontweight="bold")
     classic(ax)
     ax = axes[1]
-    x = np.arange(len(qc))
-    fails = [f / n * 100 for _, f, n in qc]
-    ax.bar(x, fails, width=0.7, color=SLATE, label="failed")
-    ax.bar(x, [100 - f for f in fails], bottom=fails, width=0.7, color="#D9D9D9", label="passed")
-    for i, (_, f, n) in enumerate(qc):
-        ax.text(i, fails[i] / 2, "{}/{}".format(f, n), ha="center", va="center", fontsize=8, color="white")
-    ax.set_ylim(0, 100)
-    ax.set_yticks([0, 25, 50, 75, 100])
-    ax.set_ylabel("Samples failing pre-sequencing\nQC, Illumina kit (%)")
-    ax.set_xticks(x)
-    ax.set_xticklabels([n for n, _, _ in qc], rotation=-30, ha="left", rotation_mode="anchor")
-    ax.legend(frameon=False, fontsize=8, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
-    ax.set_title("b", loc="left", fontweight="bold", x=-0.25)
-    classic(ax)
-    ax = axes[2]
     ax.bar(range(len(omim)), [v for _, v in omim], width=0.7,
            color=[SLATE if "Buccal" in n else "#BEBEBE" for n, _ in omim])
     for i, (_, v) in enumerate(omim):
@@ -125,9 +108,9 @@ def martorella(args):
     ax.set_ylabel("OMIM genes captured\n(median %, > 0.1 TPM)")
     ax.set_xticks(range(len(omim)))
     ax.set_xticklabels([n for n, _ in omim], rotation=-30, ha="left", rotation_mode="anchor")
-    ax.set_title("c", loc="left", fontweight="bold")
+    ax.set_title("b", loc="left", fontweight="bold")
     classic(ax)
-    fig.text(0.06, 0.02, "Redrawn from values reported in Martorella et al., BMC Genomics 2023 (19 donors; "
+    fig.text(0.08, 0.02, "Redrawn from values reported in Martorella et al., BMC Genomics 2023 (19 donors; "
              "short-read RNA-seq)" + ("; this pilot: per-sample RIN, mean bar" if ours else ""),
              fontsize=7.5, color="#444444")
     save(fig, os.path.join(args.outdir, "public_martorella2023"))

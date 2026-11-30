@@ -2,8 +2,7 @@
 """Whole-panel view: how the probe-panel genes are expressed in brain and in accessible specimens (public data,
 public_data/panel_expression_atlas.tsv from scripts/panel_atlas.py).
 
-  atlas_panel        % of all panel genes with median >= 10 TPM per specimen, brain cortex first (one number per
-                     specimen, for talks)
+  atlas_panel        % of all panel genes with median >= 1, >= 5 and >= 10 TPM per specimen, brain cortex first
   atlas_coverage     (a) % of panel genes with median TPM >= 1 and >= 10 per specimen; (b) of the panel genes expressed
                      in brain cortex (>= 10 TPM), % that also reach 10 TPM in each specimen
   atlas_heatmap      every panel gene (rows) x specimen (columns), log10(TPM + 1); genes grouped by how many accessible
@@ -146,25 +145,33 @@ def main():
                          "measured in the specimen (GEO)", fontsize=7.5, color="#555555")
     save(fig, os.path.join(args.outdir, "atlas_coverage"))
 
-    # ---- one number per specimen: % of all panel genes with median >= 10 TPM (brain cortex as the reference;
+    # ---- per specimen: % of all panel genes with median >= 1, >= 5 and >= 10 TPM (brain cortex as the reference;
     #      one blood value, the measured PAXgene blood)
     show = ["Brain cortex"] + sorted([c for c in cols if c not in ("Brain cortex", "Brain cerebellum", "Whole blood")],
                                      key=lambda c: -(X[:, ci[c]] >= 10).mean())
-    v = [(X[:, ci[c]] >= 10).mean() * 100 for c in show]
-    fig, ax = plt.subplots(figsize=(11.0, 4.2))
-    fig.subplots_adjust(left=0.07, right=0.98, bottom=0.36, top=0.9)
-    ax.bar(range(len(show)), v, color=[SPEC[c][2] for c in show], edgecolor="black", lw=0.3, width=0.7)
-    for k, vi in enumerate(v):
-        ax.text(k, vi + 1, "{:.0f}%".format(vi), ha="center", fontsize=9)
+    cuts = [(1, 0.35), (5, 0.65), (10, 1.0)]
+    fig, ax = plt.subplots(figsize=(12.4, 4.4))
+    fig.subplots_adjust(left=0.06, right=0.99, bottom=0.34, top=0.88)
+    w = 0.27
+    for k, (thr, alpha) in enumerate(cuts):
+        v = [(X[:, ci[c]] >= thr).mean() * 100 for c in show]
+        xs = np.arange(len(show)) + (k - 1) * w
+        ax.bar(xs, v, width=w, color=[SPEC[c][2] for c in show], alpha=alpha, edgecolor="black", lw=0.3)
+        for xi, vi in zip(xs, v):
+            ax.text(xi, vi + 1, "{:.0f}".format(vi), ha="center", fontsize=6.5)
+        out += [("percent_ge{}".format(thr), c, round(vi, 1)) for c, vi in zip(show, v) if thr == 5]
     ax.axvline(0.5, color="#999999", lw=0.8, ls="--")
     ax.set_xticks(range(len(show)))
     ax.set_xticklabels([SPEC[c][0] + (" *" if c not in MEASURED else "") for c in show], rotation=35, ha="right",
                        rotation_mode="anchor", fontsize=9)
-    ax.set_ylim(0, 100)
-    ax.set_ylabel("% of panel genes, median >= 10 TPM")
+    ax.set_ylim(0, 108)
+    ax.set_ylabel("% of panel genes")
     ax.set_title("{} panel genes".format(len(genes)), loc="left", fontsize=10, fontweight="bold")
+    ax.legend([plt.Rectangle((0, 0), 1, 1, facecolor="#555555", alpha=a_, edgecolor="black", lw=0.3)
+               for _, a_ in cuts], ["median >= {} TPM".format(t) for t, _ in cuts], frameon=False, fontsize=8.5,
+              ncol=3, loc="upper right", bbox_to_anchor=(1.0, 1.08))
     classic(ax)
-    fig.text(0.07, 0.01, "* GTEx tissue (brain, or standing in for a specimen without an open dataset); others: "
+    fig.text(0.06, 0.01, "* GTEx tissue (brain, or standing in for a specimen without an open dataset); others: "
                          "measured in the specimen (GEO)", fontsize=8, color="#555555")
     save(fig, os.path.join(args.outdir, "atlas_panel"))
 

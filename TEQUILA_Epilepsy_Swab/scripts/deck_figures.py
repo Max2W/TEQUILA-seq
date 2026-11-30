@@ -556,13 +556,20 @@ def event_id(gene, ev, chrom):
 
 
 def sashimi_and_bar(gene, ev, levels, sheet, cov_by_sample, junc_by_sample, chrom, strand, out_path, kit_colors,
-                    canon_exons, canon=None, effect=None):
+                    canon_exons, canon=None, effect=None, annot=""):
+    """one sashimi panel per swab (rows: donors, columns: kits), each with its read counts; under each column the
+    zoomed exon model; at the bottom the whole transcript with and without the event (5' to 3'). No ORF or NMD
+    prediction is drawn."""
     samples_all = [r["sample_id"] for r in sheet]
     meta = {r["sample_id"]: r for r in sheet}
+    conds = ordered(r["condition"] for r in sheet)
+    donors = ordered(r["donor"] for r in sheet)
+    cell = {(meta[s]["donor"], meta[s]["condition"]): s for s in samples_all}
+    is_ce = ev["type"] == "Cassette exon"
     up = (max(ev["up"][0], ev["up"][1] - 249), ev["up"][1])
     down = (ev["down"][0], min(ev["down"][1], ev["down"][0] + 249))
     seg = [up, down]
-    if ev["type"] == "Cassette exon":
+    if is_ce:
         seg.append(ev["alt"])
     else:
         a, b = ev["alt"]
@@ -575,140 +582,108 @@ def sashimi_and_bar(gene, ev, levels, sheet, cov_by_sample, junc_by_sample, chro
     seg = sorted(seg)
     lo, hi = up[0], down[1]
     shrink = IntronShrink(seg, intron_fraction=0.45)
-    # panels: the samples with the most event reads, at most two per kit
-    by_kit = defaultdict(list)
-    for s in sorted(samples_all, key=lambda s: -sum(levels[s])):
-        by_kit[meta[s]["condition"]].append(s)
-    conds = ordered(r["condition"] for r in sheet)
-    panels = []
-    for c in conds:
-        good = [s for s in by_kit[c] if sum(levels[s]) >= MIN_DENOM][:2]
-        panels += good or [s for s in by_kit[c] if sum(levels[s]) > 0][:1]
     psi = {s: (levels[s][0] / sum(levels[s]) * 100 if sum(levels[s]) >= MIN_DENOM else None) for s in samples_all}
 
-    W, H = 12.3, 5.8
+    W = 12.3
+    ncol, nrow = len(conds), len(donors)
+    ph, top_m, model_h, struct_h = 0.92, 0.45, 0.55, 1.35
+    H = top_m + nrow * ph + model_h + 0.3 + struct_h + 0.45
+    cw = (W - 1.0 - 0.7 * (ncol - 1)) / ncol
     fig = plt.figure(figsize=(W, H))
-    ph = (H - 1.85) / max(len(panels), 1)
     pos = np.arange(lo, hi + 1)
     xg = shrink(pos + 0.5)
-    for i, s in enumerate(panels):
-        color = kit_colors[conds.index(meta[s]["condition"]) % len(kit_colors)]
-        ax = fig.add_axes([0.85 / W, (H - 0.15 - (i + 1) * ph + 0.12) / H, 4.6 / W, (ph - 0.2) / H])
-        cv = cov_by_sample[s][lo - cov_by_sample[s + "_lo"]: hi - cov_by_sample[s + "_lo"] + 1]
-        ys = bin_mean(xg, cv, 600)
-        edges = np.linspace(0, 1, 601)
-        ax.fill_between(edges, np.append(ys, ys[-1]), step="post", color=color, linewidth=0)
-        ymax = max(ys.max(), 1)
-        js = [(j, n) for j, n in junc_by_sample[s].items() if j in set(ev["inc"]) | set(ev["skip"])]
-        nmax = max([n for _, n in js] + [1])
-        for k, ((a, b), n) in enumerate(sorted(js)):
-            x1, x2 = float(shrink(a)), float(shrink(b + 1))
-            above = k % 2 == 0
-            y1 = ys[max(min(int(x1 * 600) - 1, 599), 0)] if above else 0
-            y2 = ys[min(int(x2 * 600), 599)] if above else 0
-            peak = (ymax * 1.25) if above else -ymax * 0.35
-            path = MPath([(x1, y1), (x1, peak), (x2, peak), (x2, y2)],
-                         [MPath.MOVETO, MPath.CURVE4, MPath.CURVE4, MPath.CURVE4])
-            ax.add_patch(PathPatch(path, facecolor="none", edgecolor=color, linewidth=0.6 + 2.4 * n / nmax))
-            ax.text((x1 + x2) / 2, peak * 0.76 if above else peak * 0.78, str(n), ha="center", va="center",
-                    fontsize=7, bbox=dict(boxstyle="round,pad=0.15", facecolor="white", edgecolor="none"))
-        orient(ax, strand)
-        ax.set_ylim(-ymax * 0.45, ymax * 1.3)
-        ticks = [t for t in MaxNLocator(nbins=3, steps=[1, 2, 2.5, 5, 10]).tick_values(0, ymax) if 0 <= t <= ymax]
-        ax.set_yticks(ticks if len(ticks) > 1 else [0, ymax])
-        for side in ("top", "right", "bottom"):
-            ax.spines[side].set_visible(False)
-        ax.spines["left"].set_bounds(0, ymax)
-        ax.set_xticks([])
-        ax.text(1.0, 1.0, label(s), transform=ax.transAxes, ha="right", va="top", fontsize=9)
-    # zoomed model: canonical exons in black, the event's exon (or exon extension) in red, red arrow at the event
-    axm = fig.add_axes([0.85 / W, 0.95 / H, 4.6 / W, 0.75 / H])
-    orient(axm, strand)
-    axm.set_ylim(-1, 1)
-    axm.axis("off")
-    axm.plot([shrink(up[0]), shrink(down[1] + 1)], [0.45, 0.45], color="black", linewidth=0.8)
-    for s_, e_ in (up, down):
-        axm.add_patch(Rectangle((shrink(s_), 0.2), shrink(e_ + 1) - shrink(s_), 0.5, color="black"))
-    for s_, e_ in alt_seg:
-        axm.add_patch(Rectangle((shrink(s_), 0.2), shrink(e_ + 1) - shrink(s_), 0.5, facecolor="#C00000",
-                                edgecolor="#C00000"))
-    xa = float(shrink(ev["site"]))
-    axm.add_patch(FancyArrow(xa, -1.0, 0, 0.85, width=0.012, head_width=0.035, head_length=0.4,
-                             length_includes_head=True, color="#C00000", transform=axm.transData))
-    # overview: the whole canonical transcript with the event, introns shortened; dashed box = the zoomed region
+    inc_set, skip_set = set(ev["inc"]), set(ev["skip"])
+    what = "include the exon" if is_ce else "use the alternative site"
+    drawn = []
+    for j, c in enumerate(conds):
+        x0 = 0.8 + j * (cw + 0.7)
+        color = kit_colors[j % len(kit_colors)]
+        for i, d in enumerate(donors):
+            s = cell.get((d, c))
+            ax = fig.add_axes([x0 / W, (H - top_m - (i + 1) * ph + 0.12) / H, cw / W, (ph - 0.22) / H])
+            orient(ax, strand)
+            for side in ("top", "right", "bottom"):
+                ax.spines[side].set_visible(False)
+            ax.set_xticks([])
+            if s is None:
+                ax.axis("off")
+                continue
+            k_inc, k_skip = levels[s]
+            n = k_inc + k_skip
+            ax.text(1.0, 1.02, "{}: {} of {} reads {}".format(label(s), k_inc, n, what) if n else
+                    "{}: no read spans the event".format(label(s)), transform=ax.transAxes, ha="right",
+                    va="bottom", fontsize=8.5)
+            cv = cov_by_sample[s][lo - cov_by_sample[s + "_lo"]: hi - cov_by_sample[s + "_lo"] + 1]
+            ys = bin_mean(xg, cv, 600)
+            edges = np.linspace(0, 1, 601)
+            ax.fill_between(edges, np.append(ys, ys[-1]), step="post", color=color, linewidth=0)
+            ymax = max(ys.max(), 1)
+            js = [(jn, m) for jn, m in junc_by_sample[s].items() if jn in inc_set | skip_set]
+            nmax = max([m for _, m in js] + [1])
+            for (a, b), m in sorted(js):
+                above = (a, b) in inc_set
+                x1, x2 = float(shrink(a)), float(shrink(b + 1))
+                y1 = ys[max(min(int(x1 * 600) - 1, 599), 0)] if above else 0
+                y2 = ys[min(int(x2 * 600), 599)] if above else 0
+                peak = (ymax * 1.25) if above else -ymax * 0.35
+                path = MPath([(x1, y1), (x1, peak), (x2, peak), (x2, y2)],
+                             [MPath.MOVETO, MPath.CURVE4, MPath.CURVE4, MPath.CURVE4])
+                ax.add_patch(PathPatch(path, facecolor="none", edgecolor=color, linewidth=0.6 + 2.0 * m / nmax))
+                ax.text((x1 + x2) / 2, peak * 0.78, str(m), ha="center", va="center", fontsize=7,
+                        bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="none"))
+            ax.set_ylim(-ymax * 0.45, ymax * 1.32)
+            ax.set_yticks([0, ymax])
+            ax.set_yticklabels(["0", "{:,.0f}".format(ymax)], fontsize=7)
+            ax.spines["left"].set_bounds(0, ymax)
+            drawn.append(s)
+        # the zoomed exon model under the column: exons on top of the intron line
+        axm = fig.add_axes([x0 / W, (H - top_m - nrow * ph - model_h + 0.05) / H, cw / W, (model_h - 0.1) / H])
+        orient(axm, strand)
+        axm.set_ylim(-1, 1)
+        axm.axis("off")
+        axm.plot([shrink(up[0]), shrink(down[1] + 1)], [0.3, 0.3], color="black", linewidth=0.8, zorder=1)
+        for s_, e_ in (up, down):
+            axm.add_patch(Rectangle((shrink(s_), 0.0), shrink(e_ + 1) - shrink(s_), 0.6, color="black", zorder=3))
+        for s_, e_ in alt_seg:
+            axm.add_patch(Rectangle((shrink(s_), 0.0), shrink(e_ + 1) - shrink(s_), 0.6, facecolor="#C00000",
+                                    edgecolor="#C00000", zorder=3))
+    # the whole transcript, 5' to 3', without and with the event (introns shortened); exons over the intron line
     full = IntronShrink(list(canon_exons) + alt_seg, intron_fraction=0.5)
-    axo = fig.add_axes([0.85 / W, 0.3 / H, 4.6 / W, 0.3 / H])
-    orient(axo, strand)
-    axo.set_ylim(-1, 1)
-    axo.axis("off")
-    axo.plot([full(canon_exons[0][0]), full(canon_exons[-1][1] + 1)], [0, 0], color="black", linewidth=0.6)
-    for s_, e_ in canon_exons:
-        axo.add_patch(Rectangle((full(s_), -0.45), max(full(e_ + 1) - full(s_), 0.002), 0.9, color="black"))
-    for s_, e_ in alt_seg:
-        axo.add_patch(Rectangle((full(s_), -0.45), max(full(e_ + 1) - full(s_), 0.003), 0.9, color="#C00000"))
-    z0, z1 = float(full(up[0])), float(full(down[1] + 1))
-    axo.add_patch(Rectangle((z0 - 0.004, -0.85), z1 - z0 + 0.008, 1.7, fill=False, edgecolor="#C00000",
-                            linestyle="--", linewidth=0.8))
-    for xo, xm in ((z0 - 0.004, -0.01), (z1 + 0.004, 1.01)):
-        fig.add_artist(ConnectionPatch((xo, 0.85), (xm, -1.0), "data", "data", axesA=axo, axesB=axm,
-                                       color="#C00000", linewidth=0.6, linestyle="--"))
-    axo.text(0, -0.4, "{} canonical transcript with the event in red; 5' to 3' ({} strand), introns "
-                      "shortened".format(gene, strand), fontsize=7, color="#444444", transform=axo.transAxes,
-             va="top")
-    # right, top: the two isoform structures (whole transcript, introns shortened)
-    is_ce = ev["type"] == "Cassette exon"
     alt_exons = event_exons(ev, canon_exons)
-    rows = [("Canonical (MANE)", list(canon_exons), (canon or {}).get("cds", []), "#708090"),
-            ("With the {} ({})".format("exon" if is_ce else "alternative site", EVENT_CLASS.get(ev["type"], "")),
-             alt_exons,
-             (effect or {}).get("cds", []), "#C00000")]
-    axs = fig.add_axes([7.0 / W, 4.05 / H, 5.0 / W, 1.0 / H])
-    draw_structures(axs, rows, full, "above", 8, strand)
-    axs.annotate("", xy=(1.0, 1.65), xytext=(0.0, 1.65), xycoords=("axes fraction", "data"),
+    axs = fig.add_axes([0.8 / W, 0.45 / H, (W - 1.3) / W, struct_h / H])
+    orient(axs, strand)
+    axs.set_ylim(1.75, -0.75)
+    axs.axis("off")
+    rows = [("Canonical transcript (MANE Select)", list(canon_exons)),
+            ("With the {} ({})".format("exon" if is_ce else "alternative splice site",
+                                       EVENT_CLASS.get(ev["type"], "")), alt_exons)]
+    for r, (name, exons) in enumerate(rows):
+        axs.plot([full(exons[0][0]), full(exons[-1][1] + 1)], [r, r], color="black", linewidth=0.7, zorder=1)
+        for s_, e_ in exons:
+            axs.add_patch(Rectangle((full(s_), r - 0.2), max(full(e_ + 1) - full(s_), 0.0015), 0.4,
+                                    facecolor="#708090", edgecolor="black", linewidth=0.4, zorder=2))
+        if r == 1:
+            for s_, e_ in alt_seg:
+                axs.add_patch(Rectangle((full(s_), r - 0.2), max(full(e_ + 1) - full(s_), 0.003), 0.4,
+                                        facecolor="#C00000", edgecolor="#C00000", linewidth=0.4, zorder=3))
+        axs.text(0.0, r - 0.27, name, fontsize=8.5, ha="left", va="bottom", transform=axs.get_yaxis_transform())
+    axs.annotate("", xy=(1.0, 1.55), xytext=(0.0, 1.55), xycoords=("axes fraction", "data"),
                  textcoords=("axes fraction", "data"), arrowprops=dict(arrowstyle="-|>", color="#555555", lw=0.8),
                  annotation_clip=False)
-    axs.text(0.5, 1.95, "5' to 3' along the transcript ({} strand{})".format(
-        strand, "; genomic coordinates decrease left to right" if strand == "-" else ""),
-        ha="center", va="center", fontsize=7, color="#555555", transform=axs.get_yaxis_transform())
-    xr = float(full(ev["site"]))
-    axs.plot([xr, xr], [-0.55, 1.45], color="#C00000", lw=0.6, ls=":")
-    if effect:
-        fig.text(9.5 / W, 3.78 / H, "{}: {} nt; {}; {}".format(
-            "Exon" if is_ce else "Change", abs(effect["delta_nt"]) if effect["delta_nt"] != "" else "?",
-            effect["frame"], effect["orf"]), ha="center", va="center", fontsize=8.5, color="#C00000")
-    # right, bottom: proportion of reads per swab with the alternative or the canonical splicing
-    order = [r["sample_id"] for c in ordered(r["condition"] for r in sheet) for r in sheet if r["condition"] == c]
-    ax = fig.add_axes([7.0 / W, 1.15 / H, 5.0 / W, 2.2 / H])
-    x = np.arange(len(order))
-    for i, smp in enumerate(order):
-        a_, k_ = levels[smp]
-        n = a_ + k_
-        if n >= MIN_DENOM:
-            pa = a_ / n * 100
-            ax.bar(i, pa, width=0.8, color="#C00000")
-            ax.bar(i, 100 - pa, bottom=pa, width=0.8, color="#B0BEC5")
-            lo_, hi_ = wilson(a_, n)
-            ax.errorbar(i, pa, yerr=[[max(0.0, pa - lo_)], [max(0.0, hi_ - pa)]], color="black", lw=0.8,
-                        capsize=2.5, capthick=0.8)
-            ax.text(i, 101, "n = {}".format(n), ha="center", va="bottom", fontsize=6.5, color="#555555")
-        else:
-            ax.bar(i, 100, width=0.8, color="#F0F0F0")
-            ax.text(i, 50, "{} reads".format(n), rotation=90, ha="center", va="center", fontsize=7, color="#555555")
-    ax.set_ylim(0, 112)
-    ax.set_yticks([0, 25, 50, 75, 100])
-    ax.set_xlim(-0.6, len(order) - 0.4)
-    ax.set_ylabel("Reads (%)")
-    rotated_labels(ax, [label(smp) for smp in order])
-    classic(ax)
-    ax.legend([Rectangle((0, 0), 1, 1, color="#C00000"), Rectangle((0, 0), 1, 1, color="#B0BEC5")],
-              ["exon included" if is_ce else "alternative site", "exon skipped" if is_ce else "canonical site"],
-              frameon=False, fontsize=8, loc="lower center", bbox_to_anchor=(0.5, 1.07), ncol=2)
-    fig.text(12.0 / W, 0.12 / H, "n = reads with an inclusion or a skipping junction; error bars: Wilson 95% CI",
-             ha="right", va="bottom", fontsize=7, color="#555555")
-    psi = {smp: (levels[smp][0] / sum(levels[smp]) * 100 if sum(levels[smp]) >= MIN_DENOM else None)
-           for smp in samples_all}
+    ln = sum(e_ - s_ + 1 for s_, e_ in alt_seg)
+    fig.text(0.8 / W, (H - 0.12) / H, "{} {}: {} nt, {} ({}:{:,}-{:,}); 5' to 3' along the transcript ({} strand)"
+             .format(gene, "skipped exon (SE)" if is_ce else ev["type"].lower() + " ({})".format(
+                 EVENT_CLASS.get(ev["type"], "")), ln,
+                     ("annotated in " + annot) if ev["annotated"] else ("not in " + annot + ": novel"),
+                     chrom, ev["alt"][0], ev["alt"][1], strand),
+             fontsize=9.5, va="top")
+    fig.text((W - 0.5) / W, 0.08 / H, "Arcs above: junctions of the {}; below: the skipping junction. Numbers: "
+                                     "reads. Each panel has its own y axis.".format(
+                                         "exon" if is_ce else "alternative site"),
+             fontsize=7.5, color="#555555", ha="right")
     save(fig, out_path)
-    return psi, panels
+    return psi, drawn
+
 
 
 # ------------------------------------------------------------------------------------------- main
@@ -806,7 +781,7 @@ def main():
                 name = "{}_event{}".format(gene, k)
                 eff = event_effect(ev, canon, fasta)
                 sashimi_and_bar(gene, ev, lv, sheet, cov_by_sample, junc_by_sample, chrom, strand,
-                                os.path.join(args.outdir, name), KIT_SASHIMI, canon["exons"], canon, eff)
+                                os.path.join(args.outdir, name), KIT_SASHIMI, canon["exons"], canon, eff, annot)
                 fh.write("\t".join(map(str, [
                     k, ev["id"], ev["type"], EVENT_CLASS.get(ev["type"], ""), ev["annotated"], alt_pool, den_pool,
                     name, eff["delta_nt"], eff["frame"], eff["orf"], annot, removed])) + "\n")
