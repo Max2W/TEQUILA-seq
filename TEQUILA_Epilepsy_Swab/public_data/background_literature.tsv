@@ -1,9 +1,10 @@
 # Numbers for the background slides (scripts/background_figures.py). Every value was read in the source (abstract or
 # full text) in 2026-11, see the quote column. One row per bar; bars with the same figure + panel form one panel.
 figure	panel	panel_title	label	value	n	color	source	quote
-testing	a	Meta-analysis, 154 studies of people tested for epilepsy	Gene panel	19		#708090	Sheidley BR, et al. Epilepsia. 2022;63:375-387. PMID 34893972	The overall diagnostic yield across all test modalities was 17%, with the highest yield for GS (48%), followed by ES (24%), MGP (19%), and CGH/CMA (9%).
-testing	a	Meta-analysis, 154 studies of people tested for epilepsy	Exome	24		#708090	Sheidley 2022	(as above)
-testing	a	Meta-analysis, 154 studies of people tested for epilepsy	Genome	48		#708090	Sheidley 2022	(as above)
+testing	a	Meta-analysis of 154 studies: yield among people tested with each method	Chromosomal\nmicroarray	9		#708090	Sheidley 2022	(as above)
+testing	a	Meta-analysis of 154 studies: yield among people tested with each method	Gene panel	19		#708090	Sheidley BR, et al. Epilepsia. 2022;63:375-387. PMID 34893972	The overall diagnostic yield across all test modalities was 17%, with the highest yield for GS (48%), followed by ES (24%), MGP (19%), and CGH/CMA (9%).
+testing	a	Meta-analysis of 154 studies: yield among people tested with each method	Exome	24		#708090	Sheidley 2022	(as above)
+testing	a	Meta-analysis of 154 studies: yield among people tested with each method	Genome	48		#708090	Sheidley 2022	(as above)
 testing	b	Population cohort, 333 children with seizures before 3 years	< 6 months	45.9	74	#6A3D9A	Symonds JD, et al. Brain. 2019;142:2303-2318. PMID 31302675	Table 6: diagnostic yield by age at seizure onset: <6 months 34/74 (45.9%)
 testing	b	Population cohort, 333 children with seizures before 3 years	6-12 months	24.7	89	#6A3D9A	Symonds 2019	Table 6: 6-12 months 22/89 (24.7%)
 testing	b	Population cohort, 333 children with seizures before 3 years	12-24 months	14.5	117	#6A3D9A	Symonds 2019	Table 6: 12-24 months 17/117 (14.5%)

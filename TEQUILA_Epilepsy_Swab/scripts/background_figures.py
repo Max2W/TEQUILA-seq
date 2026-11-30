@@ -18,6 +18,7 @@ plt.rcParams.update({
     "font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],
     "font.size": 10, "axes.labelsize": 10, "xtick.labelsize": 9, "ytick.labelsize": 9, "axes.linewidth": 0.8,
     "pdf.fonttype": 42, "savefig.facecolor": "white"})
+STACKED = {"vus"}
 YLABEL = {"testing": "Genetic diagnosis (%)", "vus": "% of people / variants", "rna": "Extra diagnoses (%)",
           "tissue": "% of genes expressed"}
 
@@ -33,8 +34,9 @@ def fmt(v):
 
 def draw(rows, fig_name, outdir):
     panels = list(dict.fromkeys(r["panel"] for r in rows))
-    # a panel whose values add up to 100% is one stacked bar (shares of a whole)
-    stacked = {p: abs(sum(float(r["value"]) for r in rows if r["panel"] == p) - 100) < 0.5 for p in panels}
+    # shares of one whole (the parts of one group of people or variants) are drawn as one stacked bar; separate
+    # groups (e.g. yields of different tests in different studies) are separate bars even if they add up to 100
+    stacked = {p: fig_name in STACKED for p in panels}
     widths = [1.6 if stacked[p] else len([r for r in rows if r["panel"] == p]) for p in panels]
     fig, axes = plt.subplots(1, len(panels), figsize=(max(5.0, 1.15 * sum(widths) + 1.6 * len(panels)), 4.6),
                              gridspec_kw={"width_ratios": widths}, squeeze=False)
