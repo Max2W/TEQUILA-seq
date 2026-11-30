@@ -194,35 +194,39 @@ def main():
     pairs = [(d, by[(d, kits[0])], by[(d, kits[1])]) for d in donors
              if len(kits) == 2 and (d, kits[0]) in by and (d, kits[1]) in by]
     if pairs:
-        fig, axes = plt.subplots(1, len(pairs), figsize=(3.2 * len(pairs), 3.6), squeeze=False)
-        fig.subplots_adjust(left=0.07, right=0.99, top=0.84, bottom=0.17, wspace=0.38)
         hi = float(panel_log.values.max()) + 0.5
         pcounts = expr[in_panel.reindex(expr.index).fillna(False)]
-        for ax, (d, a, b) in zip(axes[0], pairs):
-            xa, yb = panel_log[a], panel_log[b]
+        for d, a, b in pairs:
             for smp in (a, b):
                 rows.append(("panel_genes_detected", smp, str(int((pcounts[smp] >= 5).sum()))))
                 for g in genes:
                     if g in cpm.index:
                         rows.append(("target_cpm", "{}|{}".format(g, smp), "{:.2f}".format(cpm.loc[g, smp])))
-            ax.scatter(xa, yb, s=6, color=SLATE, alpha=0.6, linewidth=0)
-            for g in genes:
-                if g in panel_log.index:
-                    ax.scatter(xa[g], yb[g], s=30, color="#C00000", zorder=3)
-                    ax.annotate(g, (xa[g], yb[g]), xytext=(4, -10), textcoords="offset points", fontsize=8,
-                                fontstyle="italic", color="#C00000")
-            ax.plot([0, hi], [0, hi], color="#999999", linewidth=0.8, linestyle="--")
-            r = np.corrcoef(xa, yb)[0, 1]
-            ax.set_xlim(0, hi)
-            ax.set_ylim(0, hi)
-            na, nb = int((pcounts[a] >= 5).sum()), int((pcounts[b] >= 5).sum())
-            ax.set_title("Donor {}  r = {:.2f}\ngenes >= 5 reads: {} {}, {} {}".format(d, r, kits[0], na, kits[1], nb),
-                         fontsize=9)
-            ax.set_xlabel("{}, log2(CPM + 1), {}".format(kits[0], reads_kind), fontsize=8)
-            ax.set_ylabel("{}, log2(CPM + 1)".format(kits[1]), fontsize=8)
-            classic(ax)
-            rows.append(("kit_pearson_panel", d, "{:.4f}".format(r)))
-        save(fig, os.path.join(args.outdir, "kit_scatter"))
+            rows.append(("kit_pearson_panel", d, "{:.4f}".format(np.corrcoef(panel_log[a], panel_log[b])[0, 1])))
+        # kit_scatter_plain: the panel genes only (are the kits alike?); kit_scatter: the target genes highlighted
+        for name, highlight in (("kit_scatter_plain", False), ("kit_scatter", True)):
+            fig, axes = plt.subplots(1, len(pairs), figsize=(3.3 * len(pairs), 3.8), squeeze=False)
+            fig.subplots_adjust(left=0.07, right=0.99, top=0.83, bottom=0.17, wspace=0.38)
+            for ax, (d, a, b) in zip(axes[0], pairs):
+                xa, yb = panel_log[a], panel_log[b]
+                ax.scatter(xa, yb, s=6, color=SLATE, alpha=0.6, linewidth=0)
+                if highlight:
+                    for g in genes:
+                        if g in panel_log.index:
+                            ax.scatter(xa[g], yb[g], s=34, color="#C00000", zorder=3)
+                            ax.annotate(g, (xa[g], yb[g]), xytext=(4, -11), textcoords="offset points",
+                                        fontsize=9, fontstyle="italic", color="#C00000")
+                ax.plot([0, hi], [0, hi], color="#999999", linewidth=0.8, linestyle="--")
+                r = np.corrcoef(xa, yb)[0, 1]
+                ax.set_xlim(0, hi)
+                ax.set_ylim(0, hi)
+                na, nb = int((pcounts[a] >= 5).sum()), int((pcounts[b] >= 5).sum())
+                ax.set_title("Donor {}: r = {:.2f}\ngenes with >= 5 reads: {} {}, {} {}".format(
+                    d, r, kits[0], na, kits[1], nb), fontsize=10)
+                ax.set_xlabel("{}, log2(CPM + 1)".format(kits[0]), fontsize=10)
+                ax.set_ylabel("{}, log2(CPM + 1)".format(kits[1]), fontsize=10)
+                classic(ax)
+            save(fig, os.path.join(args.outdir, name))
 
     with open(os.path.join(args.outdir, "expression_qc.tsv"), "w") as fh:
         fh.write("measure\tsample_or_pair\tvalue\n")

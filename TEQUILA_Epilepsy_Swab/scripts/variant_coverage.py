@@ -231,6 +231,98 @@ def depth(bam_path, chrom, rec):
     return n_base, n_junc
 
 
+def exon_of(model, gpos):
+    """index (genomic order) of the canonical exon holding gpos, else None."""
+    for k, (a, b) in enumerate(model["exons"]):
+        if a <= gpos <= b:
+            return k
+    return None
+
+
+def consequence_reads(bam_path, chrom, model, k):
+    """reads that can show the splicing consequence at canonical exon k: reads with aligned bases in both flanking
+    exons (k-1 and k+1; one side only for a first or last exon). Returns (spanning, with exon k, skipping exon k,
+    other), where 'skipping' = a junction straight from exon k-1 to k+1 and 'other' = spanning reads that neither
+    include the whole exon nor skip it (e.g. a retained intron or a shifted splice site)."""
+    if not os.path.exists(bam_path):
+        return 0, 0, 0, 0
+    ex = model["exons"]
+    up = ex[k - 1] if k > 0 else None
+    down = ex[k + 1] if k + 1 < len(ex) else None
+    lo = (up or ex[k])[0]
+    hi = (down or ex[k])[1]
+    n = inc = skip = other = 0
+    with pysam.AlignmentFile(bam_path) as bam:
+        for r in bam.fetch(chrom, lo - 1, hi):
+            if r.is_unmapped or r.is_secondary or r.is_supplementary:
+                continue
+            blocks = [(s + 1, e) for s, e in r.get_blocks()]
+            hit = lambda iv: iv is not None and any(s <= iv[1] and iv[0] <= e for s, e in blocks)  # noqa: E731
+            flanks = [iv for iv in (up, down) if iv is not None]
+            if not flanks or not all(hit(iv) for iv in flanks):
+                continue
+            n += 1
+            a, b = ex[k]
+            covered = sum(max(0, min(e, b) - max(s, a) + 1) for s, e in blocks)
+            juncs = set()
+            pos = r.reference_start
+            for op, ln in r.cigartuples or ():
+                if op == 3:
+                    juncs.add((pos + 1, pos + ln))
+                if op in (0, 2, 3, 7, 8):
+                    pos += ln
+            if up is not None and down is not None and (up[1] + 1, down[0] - 1) in juncs:
+                skip += 1
+            elif covered >= 0.9 * (b - a + 1):
+                inc += 1
+            else:
+                other += 1
+    return n, inc, skip, other
+
+
+def consequence_figure(gene, model, variants, samples, out):
+    """per variant and swab: reads joining the two exons flanking the variant's exon (reads that would show exon
+    skipping, intron retention or a shifted splice site in a patient), with the exon's inclusion in these swabs."""
+    if not variants:
+        return
+    order = sorted(variants, key=lambda v: v["g_start"] * (1 if model["strand"] == "+" else -1))
+    W, H = 13.0, 4.6
+    fig = plt.figure(figsize=(W, H))
+    axh = fig.add_axes([1.2 / W, 1.55 / H, (W - 1.5) / W, 2.0 / H])
+    mat = np.array([[v["span"][s][0] for v in order] for s in samples], float)
+    cmap = ListedColormap(JUNC_COLORS)
+    axh.imshow(mat, aspect="auto", cmap=cmap, norm=BoundaryNorm(DEPTH_BINS, cmap.N), interpolation="nearest")
+    for i in range(mat.shape[0]):
+        for j in range(mat.shape[1]):
+            axh.text(j, i, "{:.0f}".format(mat[i, j]), ha="center", va="center", fontsize=5.5,
+                     color="white" if mat[i, j] >= 20 else "black")
+    axh.set_yticks(range(len(samples)))
+    axh.set_yticklabels([s.replace("_", " ") for s in samples], fontsize=10)
+    axh.set_xticks(range(len(order)))
+    axh.set_xticklabels([v["hgvs"] for v in order], rotation=90, fontsize=7)
+    for lbl, v in zip(axh.get_xticklabels(), order):
+        lbl.set_color(CONSEQ_COLORS[v["consequence"]])
+    axh.tick_params(length=0)
+    # top strip: the variant's exon (transcript order) and its inclusion in the swabs, pooled
+    axt = fig.add_axes([1.2 / W, 3.6 / H, (W - 1.5) / W, 0.55 / H], sharex=axh)
+    for j, v in enumerate(order):
+        n = sum(v["span"][s][0] for s in samples)
+        inc = sum(v["span"][s][1] for s in samples)
+        axt.text(j, 0.72, "e{}".format(v["exon_number"]), ha="center", va="center", fontsize=6.5)
+        axt.text(j, 0.25, "{:.0f}".format(inc / n * 100) if n else "-", ha="center", va="center", fontsize=6.5,
+                 color="#08519C")
+    axt.set_ylim(0, 1)
+    axt.axis("off")
+    fig.text(0.2 / W, 3.6 / H + 0.72 * 0.55 / H, "Exon", fontsize=9, va="center")
+    fig.text(0.2 / W, 3.6 / H + 0.25 * 0.55 / H, "Inclusion (%)", fontsize=9, va="center", color="#08519C")
+    fig.legend([Rectangle((0, 0), 1, 1, color=c, ec="#999999", lw=0.4) for c in JUNC_COLORS],
+               ["0", "1-9", "10-19", ">= 20"], loc="upper right", bbox_to_anchor=(1 - 0.3 / W, 0.04), ncol=4,
+               frameon=False, fontsize=12, title="Reads joining the two neighbouring exons", title_fontsize=12)
+    fig.savefig(out + ".pdf", bbox_inches="tight")
+    fig.savefig(out + ".png", dpi=250, bbox_inches="tight")
+    plt.close(fig)
+
+
 # ------------------------------------------------------------------------------------------------ figures
 
 def gene_figure(gene, model, variants, samples, kits_of, cov_sum, glo, out):
@@ -298,16 +390,16 @@ def gene_figure(gene, model, variants, samples, kits_of, cov_sum, glo, out):
     handles = [Rectangle((0, 0), 1, 1, color=c) for c in CONSEQ_COLORS.values()]
     used = [k for k in CONSEQ_COLORS if any(v["consequence"] == k for v in order)]
     fig.legend([handles[list(CONSEQ_COLORS).index(k)] for k in used], used, loc="upper left",
-               bbox_to_anchor=(0.7 / W, -0.01), ncol=len(used), frameon=False, fontsize=8, title="Variant type",
-               title_fontsize=8)
+               bbox_to_anchor=(0.7 / W, -0.01), ncol=3, frameon=False, fontsize=12, title="Variant type",
+               title_fontsize=12)
     fig.legend([Rectangle((0, 0), 1, 1, color=c, ec="#999999", lw=0.4) for c in DEPTH_COLORS],
                ["0", "1-9", "10-19", ">= 20"], loc="upper right", bbox_to_anchor=(1 - 0.3 / W, -0.01), ncol=4,
-               frameon=False, fontsize=8, title="Exonic variants: reads with the variant base", title_fontsize=8)
+               frameon=False, fontsize=12, title="Exonic variants: reads with the variant base", title_fontsize=12)
     if intr.any():
         fig.legend([Rectangle((0, 0), 1, 1, color=c, ec="#999999", lw=0.4) for c in JUNC_COLORS],
-                   ["0", "1-9", "10-19", ">= 20"], loc="upper right", bbox_to_anchor=(1 - 0.3 / W, -0.08), ncol=4,
-                   frameon=False, fontsize=8,
-                   title="Intronic variants: reads across their junction (variant base not read)", title_fontsize=8)
+                   ["0", "1-9", "10-19", ">= 20"], loc="upper right", bbox_to_anchor=(1 - 0.3 / W, -0.13), ncol=4,
+                   frameon=False, fontsize=12,
+                   title="Intronic variants: reads across their junction", title_fontsize=12)
     fig.savefig(out + ".pdf", bbox_inches="tight")   # the legends sit below the figure area
     fig.savefig(out + ".png", dpi=250, bbox_inches="tight")
     plt.close(fig)
@@ -395,15 +487,14 @@ def types_figure(genes, variants, models, out):
                              fontweight="bold")
                 left += n[k]
             rows.append((g, "type", k, n[k]))
-        axb.set_xlim(0, len(vs))
+        axb.set_xlim(0, int(np.ceil((len(vs) + 1) / 10.0) * 10))   # the axis runs past the total
         axb.set_ylim(-0.6, 0.6)
         axb.set_yticks([])
-        axb.set_xlabel("Distinct variants", fontsize=8)
+        axb.set_xlabel("Variants", fontsize=10)
+        axb.tick_params(labelsize=9)
         entries = sum(v["n_listed"] for v in vs)
         path = Counter(re.sub(r"\s+", " ", v["pathogenicity"].strip().lower()) or "not given" for v in vs)
-        axb.set_title("{}: {} distinct variants ({} entries in the list)\n{}".format(
-            g, len(vs), entries, "; ".join("{} {}".format(k, c) for k, c in path.most_common(4))), loc="left",
-            fontsize=9.5)
+        axb.set_title("{}: {} variants".format(g, len(vs)), loc="left", fontsize=11, fontweight="bold")
         for k, c in path.items():
             rows.append((g, "pathogenicity", k, c))
         rows.append((g, "entries", "", entries))
@@ -424,10 +515,9 @@ def types_figure(genes, variants, models, out):
                 x1, x2 = sorted((X(u), X(w)))
                 axl.add_patch(Rectangle((x1, -h / 2), max(x2 - x1, 0.0015), h, facecolor="#8C9AA8",
                                         edgecolor="#333333", lw=0.4, zorder=2))
-        ymax = max(v["n_listed"] for v in vs)
         for v in vs:
             x = X(v["g_start"])
-            y = 0.45 + 0.55 * v["n_listed"] / ymax
+            y = 0.8
             axl.plot([x, x], [0.17, y], color="#999999", lw=0.6, zorder=1)
             axl.scatter(x, y, s=22, color=CONSEQ_COLORS[v["consequence"]], edgecolor="black", lw=0.3, zorder=3)
         axl.set_xlim(-0.01, 1.01)
@@ -436,12 +526,11 @@ def types_figure(genes, variants, models, out):
         axl.set_xticks([])
         axl.text(0, -0.28, "5'", fontsize=8, ha="center", va="top")
         axl.text(1, -0.28, "3'", fontsize=8, ha="center", va="top")
-        axl.set_xlabel("{} gene, 5' to 3' ({} exons; tall boxes: coding sequence; introns shortened); stem height: "
-                       "times listed (max {})".format(g, len(m["exons"]), ymax), fontsize=8, labelpad=12)
+        axl.set_xlabel("{} gene, 5' to 3' (introns shortened)".format(g), fontsize=10, labelpad=12)
         for side in ("top", "right", "left", "bottom"):
             axl.spines[side].set_visible(False)
     handles = [Rectangle((0, 0), 1, 1, color=CONSEQ_COLORS[k]) for k in order]
-    fig.legend(handles, order, loc="lower center", ncol=len(order), frameon=False, fontsize=8.5,
+    fig.legend(handles, order, loc="lower center", ncol=len(order), frameon=False, fontsize=10,
                bbox_to_anchor=(0.5, 0.0))
     fig.savefig(out + ".pdf")
     fig.savefig(out + ".png", dpi=300)
@@ -488,10 +577,15 @@ def main():
         rec["chrom"] = m["chrom"]
         rec["ref_check"] = ref_check(rec, fasta, m["chrom"], m["strand"])
         rec["consequence"] = consequence(rec)
-        rec["depth"], rec["base"], rec["junction"] = {}, {}, {}
+        rec["depth"], rec["base"], rec["junction"], rec["span"] = {}, {}, {}, {}
+        k = exon_of(m, rec["anchor"][0])
+        rec["exon_index"] = k
+        rec["exon_number"] = (k + 1 if m["strand"] == "+" else len(m["exons"]) - k) if k is not None else 0
         for s in samples:
             b, j = depth(args.bam_pattern.format(gene=g, sample=s), m["chrom"], rec)
             rec["base"][s], rec["junction"][s], rec["depth"][s] = b, j, b + j
+            rec["span"][s] = consequence_reads(args.bam_pattern.format(gene=g, sample=s), m["chrom"], m, k) \
+                if k is not None else (0, 0, 0, 0)
         variants.append(rec)
 
     with open(os.path.join(args.outdir, "variant_coverage.tsv"), "w") as fh:
@@ -543,6 +637,33 @@ def main():
         print("{} {}: {} variants; >= 20 reads in a swab at the variant base: {}; across the junction: {}".format(
             r[0], r[1], r[2], r[3], r[4]))
     types_figure([g for g in genes if g in models], variants, models, os.path.join(args.outdir, "variant_types"))
+    # can the reads show the variant's splicing consequence? reads joining the exons around the variant's exon
+    with open(os.path.join(args.outdir, "variant_consequence.tsv"), "w") as fh:
+        fh.write("gene\tvariant\tlocation\texon_number\t" + "\t".join(
+            "{0}_spanning\t{0}_with_exon\t{0}_skipping\t{0}_other".format(s) for s in samples) + "\n")
+        for v in sorted(variants, key=lambda v: (v["gene"], v["g_start"])):
+            fh.write("\t".join(map(str, [v["gene"], v["hgvs"], "intronic" if v["intronic"] else "exonic",
+                                          v["exon_number"]] + [x for s in samples for x in v["span"][s]])) + "\n")
+    with open(os.path.join(args.outdir, "variant_consequence_summary.tsv"), "w") as fh:
+        fh.write("gene\tlocation\tvariants\tspanning_ge20_any_swab\tspanning_ge20_median_swab\t"
+                 "pooled_inclusion_percent_median\n")
+        for g in genes:
+            for loc, intronic in (("exonic", False), ("intronic", True)):
+                vs = [v for v in variants if v["gene"] == g and v["intronic"] == intronic]
+                if not vs:
+                    continue
+                anyv = sum(1 for v in vs if max(v["span"][s][0] for s in samples) >= 20)
+                med = float(np.median([sum(v["span"][s][0] >= 20 for v in vs) for s in samples]))
+                incl = [sum(v["span"][s][1] for s in samples) / max(sum(v["span"][s][0] for s in samples), 1) * 100
+                        for v in vs if sum(v["span"][s][0] for s in samples)]
+                fh.write("{}\t{}\t{}\t{}\t{:g}\t{}\n".format(g, loc, len(vs), anyv, med,
+                                                         "{:.1f}".format(np.median(incl)) if incl else "NA"))
+                print("{} {}: {} variants; >= 20 reads joining the neighbouring exons in a swab: {}".format(
+                    g, loc, len(vs), anyv))
+    for g in genes:
+        if g in models:
+            consequence_figure(g, models[g], [v for v in variants if v["gene"] == g], samples,
+                               os.path.join(args.outdir, "variant_consequence_{}".format(g)))
     for g in genes:
         vs = [v for v in variants if v["gene"] == g]
         if vs:

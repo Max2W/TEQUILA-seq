@@ -367,6 +367,7 @@ def isoform_figures(args, gene, spec, sheet, total, canon, fasta, out):
                  fontsize=7.5, color="#555555")
     save(fig, os.path.join(out, "{}_isoform_category".format(gene)))
     return {"method": method, "n_isoforms": len(counts), "shown": shown, "canonical": canon_iso,
+            "counts": counts, "structures": structures,
             "samples_ok": oks, "categories": {c: [t for t in counts.index if info[t][0] == c] for c in cats}}
 
 
@@ -686,6 +687,38 @@ def sashimi_and_bar(gene, ev, levels, sheet, cov_by_sample, junc_by_sample, chro
 
 
 
+def event_transcripts(ev, ref, canon, iso, samples, out):
+    """the canonical transcript and every transcript holding the event (GENCODE and quantified isoforms), with the
+    isoform reads per swab where the transcript was quantified."""
+    def has_event(exons):
+        if ev["type"] == "Cassette exon":
+            return tuple(ev["alt"]) in {tuple(e) for e in exons}
+        introns = {(exons[i][1] + 1, exons[i + 1][0] - 1) for i in range(len(exons) - 1)}
+        return tuple(ev["alt"]) in introns
+    rows = {}
+    canon_id = strip_version(canon["tx_id"])
+    for tid, t in ref.items():
+        if has_event(t["exons"]) or strip_version(tid) == canon_id:
+            rows[strip_version(tid)] = [tid, "GENCODE", has_event(t["exons"]), strip_version(tid) == canon_id, None]
+    if iso is not None:
+        counts, structures = iso["counts"], iso["structures"]
+        for tid in counts.index:
+            ev_ = has_event(structures[tid]["exons"])
+            key = strip_version(tid)
+            if ev_ or key == canon_id:
+                reads = [int(round(counts.loc[tid, s])) for s in samples]
+                if key in rows:
+                    rows[key][4] = reads
+                else:
+                    rows[key] = [tid, "quantified isoform ({})".format(iso["method"]), ev_, key == canon_id, reads]
+    with open(out, "w") as fh:
+        fh.write("transcript_id\tsource\thas_event\tcanonical\t" + "\t".join("{}_reads".format(s) for s in samples) +
+                 "\ttotal_reads\n")
+        for tid, src, ev_, can, reads in sorted(rows.values(), key=lambda r: (not r[3], not r[2], r[0])):
+            vals = [str(x) for x in reads] if reads else ["NA"] * len(samples)
+            fh.write("\t".join([tid, src, str(ev_), str(can)] + vals + [str(sum(reads)) if reads else "NA"]) + "\n")
+
+
 # ------------------------------------------------------------------------------------------- main
 
 def main():
@@ -717,8 +750,9 @@ def main():
         canon = canonical_model(args.gtf, gene)
         chrom, strand = canon["chrom"], canon["strand"]
         gene_model_figure(gene, canon, args.outdir)
+        iso = None
         if gene in specs:
-            r = isoform_figures(args, gene, specs[gene], sheet, total, canon, fasta, args.outdir)
+            r = iso = isoform_figures(args, gene, specs[gene], sheet, total, canon, fasta, args.outdir)
             print("{}: isoform figures from {} ({} isoforms, {} shown, {} samples with >= 20 reads)".format(
                 gene, r["method"], r["n_isoforms"], len(r["shown"]), len(r["samples_ok"])))
         else:
@@ -782,6 +816,7 @@ def main():
                 eff = event_effect(ev, canon, fasta)
                 sashimi_and_bar(gene, ev, lv, sheet, cov_by_sample, junc_by_sample, chrom, strand,
                                 os.path.join(args.outdir, name), KIT_SASHIMI, canon["exons"], canon, eff, annot)
+                event_transcripts(ev, ref, canon, iso, samples_all, os.path.join(args.outdir, name + "_transcripts.tsv"))
                 fh.write("\t".join(map(str, [
                     k, ev["id"], ev["type"], EVENT_CLASS.get(ev["type"], ""), ev["annotated"], alt_pool, den_pool,
                     name, eff["delta_nt"], eff["frame"], eff["orf"], annot, removed])) + "\n")

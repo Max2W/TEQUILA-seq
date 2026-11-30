@@ -150,6 +150,48 @@ def gtex_box(args, gene):
     return {t["tissueSiteDetailId"]: (float(np.median(t["data"])), len(t["data"])) for t in tissues}
 
 
+def gtex_box_pair(args, genes):
+    """one full-width figure: brain regions and the accessible GTEx tissues, the two genes side by side per tissue
+    (linear TPM axis). Other GTEx tissues are left out to keep the figure readable."""
+    data = {g: {t["tissueSiteDetailId"]: t["data"] for t in json.load(open(os.path.join(
+        args.public_dir, "raw", "gtex_v10_samples_{}.json".format(g))))["data"]} for g in genes}
+    g0 = genes[0]
+    brain = sorted([t for t in data[g0] if t.startswith("Brain_")], key=lambda t: -np.median(data[g0][t]))
+    acc = sorted([t for t in ACCESSIBLE if t in data[g0]], key=lambda t: -np.median(data[g0][t]))
+    tissues = brain + acc
+    colors = ["#3188BD", "#EC7B02", "#57B45B"]
+    fig, ax = plt.subplots(figsize=(13.0, 4.6))
+    fig.subplots_adjust(left=0.13, right=0.995, top=0.9, bottom=0.38)
+    w = 0.8 / len(genes)
+    for k, g in enumerate(genes):
+        pos = np.arange(len(tissues)) - 0.4 + w * (k + 0.5)
+        bp = ax.boxplot([data[g][t] for t in tissues], positions=pos, widths=w * 0.85, showfliers=False,
+                        patch_artist=True, medianprops=dict(color="black", linewidth=1.0),
+                        whiskerprops=dict(linewidth=0.6), capprops=dict(linewidth=0.6), boxprops=dict(linewidth=0.6))
+        for patch in bp["boxes"]:
+            patch.set_facecolor(colors[k % 3])
+        for x_, t in zip(pos, tissues):   # medians printed above the low accessible tissues
+            if t in acc:
+                m = float(np.median(data[g][t]))
+                ax.text(x_, 60 + 45 * k, "{:.1f}".format(m), ha="center", va="bottom", fontsize=9,
+                        color=colors[k % 3], fontweight="bold")
+    ax.axvspan(len(brain) - 0.5, len(tissues) - 0.5, color="#F2F2F2", zorder=0, lw=0)
+    ax.text(len(brain) / 2 - 0.5, 1.02, "Brain (GTEx)", transform=ax.get_xaxis_transform(), ha="center",
+            fontsize=11, fontweight="bold")
+    ax.text(len(brain) + len(acc) / 2 - 0.5, 1.02, "Accessible tissues (GTEx): median TPM above the boxes",
+            transform=ax.get_xaxis_transform(), ha="center", fontsize=11, fontweight="bold")
+    ax.set_xticks(range(len(tissues)))
+    labels = [nice(t).replace("Brain - ", "") for t in brain] + [ACCESSIBLE[t][0] for t in acc]
+    ax.set_xticklabels(labels, rotation=35, ha="right", rotation_mode="anchor", fontsize=10)
+    ax.set_xlim(-0.6, len(tissues) - 0.4)
+    ax.set_ylabel("Expression (TPM)", fontsize=12)
+    ax.tick_params(axis="y", labelsize=10)
+    classic(ax)
+    ax.legend([Patch(facecolor=colors[k % 3], edgecolor="black", linewidth=0.6) for k in range(len(genes))], genes,
+              frameon=False, fontsize=11, loc="upper right", prop={"style": "italic", "size": 11})
+    save(fig, os.path.join(args.outdir, "public_gtex_pair"))
+
+
 def accessible_bar(args, genes, medians):
     fig, ax = plt.subplots(figsize=(7.5, 3.6))
     fig.subplots_adjust(left=0.11, right=0.98, top=0.93, bottom=0.33)
@@ -181,6 +223,7 @@ def main():
     genes = args.genes.split(",")
     martorella(args)
     medians = {g: gtex_box(args, g) for g in genes}
+    gtex_box_pair(args, genes)
     accessible_bar(args, genes, medians)
     with open(os.path.join(args.outdir, "public_expression.tsv"), "w") as fh:
         fh.write("source\ttissue\tgene\tvalue\tunit\tn_samples\n")
