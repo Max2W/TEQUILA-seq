@@ -1957,9 +1957,6 @@ def story(args):
     for r in read_tsv(path(tf, "variant_testability_summary.tsv")) if tf else []:
         vt[r["gene"]][r["specimen"]] = (float(r["percent_testable"]), int(r["variants"]))
     rows = read_tsv(path(vf, "variant_coverage.tsv")) if vf else []
-    cols_ = [c for c in rows[0] if c.endswith("_reads") and not c.endswith("junction_reads")
-             and c not in ("all_swabs_reads", "all_samples_reads")] if rows else []
-    best = lambda r: max(int(r[c]) for c in cols_)  # noqa: E731
     if have(path(vf, "variant_types.png")) and rows:
         ty = defaultdict(dict)
         for r in read_tsv(path(vf, "variant_types.tsv")):
@@ -1977,36 +1974,42 @@ def story(args):
                                                           sorted(t.items(), key=lambda kv: -kv[1]) if v))
         items.append("Copy-number changes and whole-exon deletions are left out: reads at a single base cannot test them")
         D.figure(s, path(vf, "variant_types.png"), items, size=13)
-    if have(path(vf, "variant_coverage_summary.png")) and rows:
-        n20 = {g: sum(1 for r in rows if r["gene"] == g and best(r) >= 20) for g in genes}
-        nall = {g: sum(1 for r in rows if r["gene"] == g) for g in genes}
-        parts = ["{} of {} {}".format(n20[g], nall[g], g) for g in genes if nall[g]]
-        s = D.slide("{} patient variants reach 20 reads in at least one swab".format(" and ".join(parts)), size=26)
-        items = ["c. positions on the MANE Select transcripts; reference base confirmed for {} variants".format(
-            sum(r["reference_check"] == "match" for r in rows))]
-        if vt:
-            items.append("In a typical swab (median of the {}): ".format(len(samples)) + "; ".join(
-                "{} {:.0f}% of variants with >= 20 reads".format(g, vt[g]["swab"][0]) for g in genes
-                if "swab" in vt.get(g, {})))
-        D.figure(s, path(vf, "variant_coverage_summary.png"), items)
-        if vt:
-            summary["genes"].append("Patient variants readable (>= 20 reads) in a typical swab: " + "; ".join(
-                "{} {:.0f}%".format(g, vt[g]["swab"][0]) for g in genes if "swab" in vt.get(g, {})))
+    # two readouts, never added together: exonic variants are read at the variant base; intronic / splice-site
+    # variants are not in mature mRNA, so only the junction they may change is read
+    ro = {(r["gene"], r["location"]): r for r in read_tsv(path(vf, "variant_readout_summary.tsv"))} if vf else {}
+
+    def readout_text(g, typical=False):
+        e, i = ro.get((g, "exonic")), ro.get((g, "intronic"))
+        k = "median_swab" if typical else "any_swab"
+        fmt = (lambda v: "{:g}".format(float(v)))  # noqa: E731
+        parts = []
+        if e:
+            parts.append("{} of {} exonic variants read at the variant base".format(
+                fmt(e["variant_base_ge20_" + k]), e["variants"]))
+        if i:
+            parts.append("{} of {} intronic variants read only through their junction".format(
+                fmt(i["junction_ge20_" + k]), i["variants"]))
+        return "; ".join(parts)
+
+    if have(path(vf, "variant_coverage_summary.png")) and ro:
+        s = D.slide("Patient variants with >= 20 reads in at least one swab, by what is read", size=26)
+        items = ["{}: {}".format(g, readout_text(g)) for g in genes if (g, "exonic") in ro]
+        items.append("Intronic variants are not in mature mRNA: their reads show the junction the variant may change, "
+                     "not the variant itself")
+        items.append("In a typical swab (median of the {}): ".format(len(samples)) + "; ".join(
+            "{} {}".format(g, readout_text(g, typical=True)) for g in genes if (g, "exonic") in ro))
+        D.figure(s, path(vf, "variant_coverage_summary.png"), items, size=13)
+        summary["genes"].append("Patient variants with >= 20 reads in at least one swab: " + "; ".join(
+            "{} {}".format(g, readout_text(g)) for g in genes if (g, "exonic") in ro))
     for g in genes:
         q = path(vf, "variant_coverage_{}.png".format(g))
         vs = [r for r in rows if r["gene"] == g]
-        if not have(q) or not vs:
+        if not have(q) or not vs or (g, "exonic") not in ro:
             continue
-        k20, k0 = sum(1 for r in vs if best(r) >= 20), sum(1 for r in vs if best(r) == 0)
-        if k20 == len(vs):
-            title = "All {} {} patient variants are covered by at least 20 reads in a swab".format(len(vs), g)
-        else:
-            title = "{} of the {} {} patient variants reach 20 reads in a swab".format(k20, len(vs), g)
-            title += "; {} have no reads".format(k0) if k0 else "; every variant has at least one read"
-        s = D.slide(title, size=26)
-        D.figure(s, q, note="Reads per variant and swab (gene reads); variants ordered 5' to 3' along the transcript; "
-                            "top: summed coverage of the {} swabs with the variant positions. Splice-site variants count "
-                            "reads with a base at the site and reads splicing across its intron.".format(len(samples)))
+        s = D.slide("{}: {}".format(g, readout_text(g)), size=24)
+        D.figure(s, q, note="Per variant and swab: exonic variants, reads with the variant base (red scale); intronic "
+                            "variants, reads spliced across their intron (blue scale; the variant base is not read). "
+                            "Variants ordered 5' to 3'; top: summed coverage of the {} swabs.".format(len(samples)))
     er = args.extra_results
     if extra and er and os.path.isdir(er):
         efilt = read_tsv(os.path.join(er, "figures", "read_filter.tsv"))

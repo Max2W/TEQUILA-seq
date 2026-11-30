@@ -10,8 +10,10 @@ repository.
 For every variant and swab (gene reads, i.e. the gene-filtered BAMs):
   * exonic variants: reads with an aligned base at the variant (for a multi-base variant: at its first and last
     exonic base)
-  * intronic / splice-site variants (c.N+k, c.N-k): reads with an aligned base at the site, plus reads that splice
-    across the intron holding the site (those show the junction the variant would affect); both are counted
+  * intronic / splice-site variants (c.N+k, c.N-k): reads with an aligned base at the site (rare: unspliced RNA), plus
+    reads that splice across the intron holding the site. Spliced reads do not contain the variant base: they show
+    the junction the variant may change, not the variant. Figures and variant_readout_summary.tsv keep the two
+    readouts apart.
 The reference base of every substitution (and the deleted / duplicated bases when given) is checked against the
 genome, which catches a c. numbering on a different transcript.
 
@@ -44,6 +46,7 @@ CONSEQ_COLORS = {"Missense": "#3A8DC4", "Nonsense": "#C00000", "Frameshift": "#E
                  "Splice site / intronic": "#8E44AD", "Synonymous": "#999999", "Other": "#555555"}
 DEPTH_BINS = [0, 1, 10, 20, 10 ** 9]
 DEPTH_COLORS = ["#F2F2F2", "#FED976", "#FD8D3C", "#BD0026"]
+JUNC_COLORS = ["#F2F2F2", "#C6DBEF", "#6BAED6", "#08519C"]
 COMP = str.maketrans("ACGTN", "TGCAN")
 POS = r"[-*]?\d+(?:[+-]\d+)?"
 HGVS = re.compile(r"c\.(" + POS + r"(?:_" + POS + r")?)((?:[ACGT]>[ACGT])|delins[ACGT0-9]*|del[ACGT0-9]*(?:ins[ACGT0-9]+)?|"
@@ -264,11 +267,18 @@ def gene_figure(gene, model, variants, samples, kits_of, cov_sum, glo, out):
     axm.plot([shrink(lo), shrink(hi + 1)], [0, 0], color="black", lw=0.8)
     for s, e in model["exons"]:
         axm.add_patch(Rectangle((shrink(s), -0.6), max(shrink(e + 1) - shrink(s), 0.0015), 1.2, color="black"))
-    # heatmap: reads per variant and swab
+    # heatmap per variant and swab. Exonic variants: reads with an aligned base at the variant (the variant is read).
+    # Intronic / splice-site variants: reads spliced across the variant's intron (the junction the variant may change;
+    # the variant base itself is not in mature mRNA), shown in a second colour scale.
     axh = fig.add_axes([0.7 / W, 1.55 / H, (W - 1.0) / W, 1.55 / H])
-    mat = np.array([[v["depth"][s] for v in order] for s in samples], float)
+    intr = np.array([v["intronic"] for v in order])
+    mat = np.array([[v["junction"][s] if v["intronic"] else v["base"][s] for v in order] for s in samples], float)
     cmap = ListedColormap(DEPTH_COLORS)
-    axh.imshow(mat, aspect="auto", cmap=cmap, norm=BoundaryNorm(DEPTH_BINS, cmap.N), interpolation="nearest")
+    cmap_j = ListedColormap(JUNC_COLORS)
+    axh.imshow(np.ma.masked_where(np.broadcast_to(intr, mat.shape), mat), aspect="auto", cmap=cmap,
+               norm=BoundaryNorm(DEPTH_BINS, cmap.N), interpolation="nearest")
+    axh.imshow(np.ma.masked_where(np.broadcast_to(~intr, mat.shape), mat), aspect="auto", cmap=cmap_j,
+               norm=BoundaryNorm(DEPTH_BINS, cmap_j.N), interpolation="nearest")
     for i in range(mat.shape[0]):
         for j in range(mat.shape[1]):
             axh.text(j, i, "{:.0f}".format(mat[i, j]), ha="center", va="center", fontsize=5,
@@ -291,38 +301,74 @@ def gene_figure(gene, model, variants, samples, kits_of, cov_sum, glo, out):
                bbox_to_anchor=(0.7 / W, 0.0), ncol=len(used), frameon=False, fontsize=8, title="Variant type",
                title_fontsize=8)
     fig.legend([Rectangle((0, 0), 1, 1, color=c, ec="#999999", lw=0.4) for c in DEPTH_COLORS],
-               ["0", "1-9", "10-19", ">= 20"], loc="lower right", bbox_to_anchor=(1 - 0.3 / W, 0.0), ncol=4,
-               frameon=False, fontsize=8, title="Reads covering the variant", title_fontsize=8)
+               ["0", "1-9", "10-19", ">= 20"], loc="lower right", bbox_to_anchor=(1 - 0.3 / W, 0.06), ncol=4,
+               frameon=False, fontsize=8, title="Exonic variants: reads with the variant base", title_fontsize=8)
+    if intr.any():
+        fig.legend([Rectangle((0, 0), 1, 1, color=c, ec="#999999", lw=0.4) for c in JUNC_COLORS],
+                   ["0", "1-9", "10-19", ">= 20"], loc="lower right", bbox_to_anchor=(1 - 0.3 / W, -0.02), ncol=4,
+                   frameon=False, fontsize=8,
+                   title="Intronic variants: reads across their junction (variant base not read)", title_fontsize=8)
     fig.savefig(out + ".pdf")
     fig.savefig(out + ".png", dpi=250)
     plt.close(fig)
 
 
 def summary_figure(genes, variants, samples, kits_of, out):
-    fig, axes = plt.subplots(1, len(genes), figsize=(5.0 * len(genes), 3.4), squeeze=False)
-    fig.subplots_adjust(left=0.07, right=0.95, top=0.88, bottom=0.32, wspace=0.25)
-    thresholds = [(1, "#FED976"), (10, "#FD8D3C"), (20, "#BD0026")]
+    """per gene and swab: exonic variants with >= 20 reads at the variant base (read directly), and intronic variants
+    with >= 20 reads across their junction (junction testable; the variant base is not read)."""
+    fig, axes = plt.subplots(1, len(genes), figsize=(5.0 * len(genes), 3.6), squeeze=False)
+    fig.subplots_adjust(left=0.07, right=0.95, top=0.86, bottom=0.33, wspace=0.25)
     for ax, g in zip(axes[0], genes):
         vs = [v for v in variants if v["gene"] == g]
+        ex = [v for v in vs if not v["intronic"]]
+        it = [v for v in vs if v["intronic"]]
         x = np.arange(len(samples))
-        w = 0.8 / len(thresholds)
-        for k, (t, c) in enumerate(thresholds):
-            ax.bar(x - 0.4 + w * (k + 0.5), [sum(v["depth"][s] >= t for v in vs) for s in samples], width=w,
-                   color=c, label=">= {} reads".format(t))
+        a_ = [sum(v["base"][s] >= 20 for v in ex) for s in samples]
+        b_ = [sum(v["junction"][s] >= 20 for v in it) for s in samples]
+        ax.bar(x, a_, width=0.75, color="#BD0026", label="exonic: variant read (>= 20 reads)")
+        ax.bar(x, b_, bottom=a_, width=0.75, color="#08519C", label="intronic: reads across its junction (>= 20; variant base not read)")
+        for xi, u, w in zip(x, a_, b_):
+            ax.text(xi, u + w + 0.4, "{}+{}".format(u, w) if it else str(u), ha="center", va="bottom", fontsize=7)
+        ax.axhline(len(ex), color="#BD0026", lw=0.8, ls="--")
         ax.axhline(len(vs), color="#555555", lw=0.8, ls="--")
-        ax.text(len(samples) - 0.5, len(vs), "{} variants".format(len(vs)), ha="right", va="bottom", fontsize=8)
+        ax.text(len(samples) - 0.5, len(ex), "{} exonic".format(len(ex)), ha="right", va="bottom", fontsize=7.5,
+                color="#BD0026")
+        ax.text(len(samples) - 0.5, len(vs), "{} in total".format(len(vs)), ha="right", va="bottom", fontsize=7.5)
         ax.set_xticks(x)
         ax.set_xticklabels([s.replace("_", " ") for s in samples], rotation=-30, ha="left", rotation_mode="anchor")
-        ax.set_ylabel("Patient variants covered")
+        ax.set_ylabel("Patient variants")
         ax.set_ylim(0, len(vs) * 1.15 + 1)
         ax.set_title(g, fontstyle="italic", fontsize=11)
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
     h, l = axes[0][0].get_legend_handles_labels()
-    fig.legend(h, l, frameon=False, fontsize=8, loc="lower center", ncol=len(thresholds), bbox_to_anchor=(0.5, 0.0))
+    fig.legend(h, l, frameon=False, fontsize=8, loc="lower center", ncol=2, bbox_to_anchor=(0.5, 0.0))
     fig.savefig(out + ".pdf")
     fig.savefig(out + ".png", dpi=300)
     plt.close(fig)
+
+
+def readout_summary(genes, variants, samples, out):
+    """counts only (no variant names): per gene and location, variants reaching 20 reads in at least one swab and in
+    a typical swab (median of the swabs), by readout."""
+    rows = []
+    for g in genes:
+        for loc, intronic in (("exonic", False), ("intronic", True)):
+            vs = [v for v in variants if v["gene"] == g and v["intronic"] == intronic]
+            if not vs:
+                continue
+            base_any = sum(1 for v in vs if max(v["base"].values()) >= 20)
+            junc_any = sum(1 for v in vs if max(v["junction"].values()) >= 20) if intronic else 0
+            base_med = float(np.median([sum(v["base"][s] >= 20 for v in vs) for s in samples]))
+            junc_med = float(np.median([sum(v["junction"][s] >= 20 for v in vs) for s in samples])) if intronic \
+                else 0.0
+            rows.append((g, loc, len(vs), base_any, junc_any, base_med, junc_med))
+    with open(out, "w") as fh:
+        fh.write("gene\tlocation\tvariants\tvariant_base_ge20_any_swab\tjunction_ge20_any_swab\t"
+                 "variant_base_ge20_median_swab\tjunction_ge20_median_swab\n")
+        for r in rows:
+            fh.write("\t".join(map(str, r)) + "\n")
+    return rows
 
 
 def types_figure(genes, variants, models, out):
@@ -453,14 +499,16 @@ def main():
                             "location", "chrom", "start", "end", "reference_check", "note"] +
                            ["{}_reads".format(s) for s in samples] +
                            ["{}_junction_reads".format(s) for s in samples] +
-                           ["all_swabs_reads", "swabs_with_20_reads"]) + "\n")
+                           ["all_swabs_reads", "swabs_with_20_reads", "readout"] +
+                           ["{}_at_variant_base".format(s) for s in samples]) + "\n")
         for v in sorted(variants, key=lambda v: (v["gene"], v["g_start"])):
             fh.write("\t".join(map(str, [
                 v["gene"], v["hgvs"], v["given"], v["protein"], v["pathogenicity"], v["n_listed"], v["consequence"],
                 "intronic/splice" if v["intronic"] else "exonic", v["chrom"], v["g_start"], v["g_end"],
                 v["ref_check"], v.get("note", "")] + [v["depth"][s] for s in samples] +
                 [v["junction"][s] for s in samples] +
-                [sum(v["depth"].values()), sum(1 for s in samples if v["depth"][s] >= 20)])) + "\n")
+                [sum(v["depth"].values()), sum(1 for s in samples if v["depth"][s] >= 20),
+                 "junction" if v["intronic"] else "variant base"] + [v["base"][s] for s in samples])) + "\n")
     with open(os.path.join(args.outdir, "variants_skipped.tsv"), "w") as fh:
         fh.write("gene\tas_listed\treason\n")
         for rec, why in skipped:
@@ -490,6 +538,10 @@ def main():
                     os.path.join(args.outdir, "variant_coverage_{}".format(g)))
     summary_figure([g for g in genes if g in models], variants, samples, kits_of,
                    os.path.join(args.outdir, "variant_coverage_summary"))
+    for r in readout_summary([g for g in genes if g in models], variants, samples,
+                             os.path.join(args.outdir, "variant_readout_summary.tsv")):
+        print("{} {}: {} variants; >= 20 reads in a swab at the variant base: {}; across the junction: {}".format(
+            r[0], r[1], r[2], r[3], r[4]))
     types_figure([g for g in genes if g in models], variants, models, os.path.join(args.outdir, "variant_types"))
     for g in genes:
         vs = [v for v in variants if v["gene"] == g]
