@@ -297,19 +297,19 @@ def gene_figure(gene, model, variants, samples, kits_of, cov_sum, glo, out):
     # legends
     handles = [Rectangle((0, 0), 1, 1, color=c) for c in CONSEQ_COLORS.values()]
     used = [k for k in CONSEQ_COLORS if any(v["consequence"] == k for v in order)]
-    fig.legend([handles[list(CONSEQ_COLORS).index(k)] for k in used], used, loc="lower left",
-               bbox_to_anchor=(0.7 / W, 0.0), ncol=len(used), frameon=False, fontsize=8, title="Variant type",
+    fig.legend([handles[list(CONSEQ_COLORS).index(k)] for k in used], used, loc="upper left",
+               bbox_to_anchor=(0.7 / W, -0.01), ncol=len(used), frameon=False, fontsize=8, title="Variant type",
                title_fontsize=8)
     fig.legend([Rectangle((0, 0), 1, 1, color=c, ec="#999999", lw=0.4) for c in DEPTH_COLORS],
-               ["0", "1-9", "10-19", ">= 20"], loc="lower right", bbox_to_anchor=(1 - 0.3 / W, 0.06), ncol=4,
+               ["0", "1-9", "10-19", ">= 20"], loc="upper right", bbox_to_anchor=(1 - 0.3 / W, -0.01), ncol=4,
                frameon=False, fontsize=8, title="Exonic variants: reads with the variant base", title_fontsize=8)
     if intr.any():
         fig.legend([Rectangle((0, 0), 1, 1, color=c, ec="#999999", lw=0.4) for c in JUNC_COLORS],
-                   ["0", "1-9", "10-19", ">= 20"], loc="lower right", bbox_to_anchor=(1 - 0.3 / W, -0.02), ncol=4,
+                   ["0", "1-9", "10-19", ">= 20"], loc="upper right", bbox_to_anchor=(1 - 0.3 / W, -0.08), ncol=4,
                    frameon=False, fontsize=8,
                    title="Intronic variants: reads across their junction (variant base not read)", title_fontsize=8)
-    fig.savefig(out + ".pdf")
-    fig.savefig(out + ".png", dpi=250)
+    fig.savefig(out + ".pdf", bbox_inches="tight")   # the legends sit below the figure area
+    fig.savefig(out + ".png", dpi=250, bbox_inches="tight")
     plt.close(fig)
 
 
