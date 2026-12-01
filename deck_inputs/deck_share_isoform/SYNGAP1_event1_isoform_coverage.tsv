@@ -1,0 +1,11 @@
+# SYNGAP1 exon chr6:33448789-33448868; canonical ENST00000646630.1; with the exon ENST00000293748.9 (20 exons, same exon chain as canonical + exon: True)
+sample_id	reads_with_exon	full_length_with_exon	reads_skipping	full_length_skipping
+Zymo_A	13	0	0	0
+Zymo_B	0	0	8	0
+Zymo_C	0	0	0	0
+Zymo_D	0	0	0	0
+Genotek_A	0	0	0	0
+Genotek_B	0	0	0	0
+Genotek_C	0	0	0	0
+Genotek_D	1	0	0	0
+all	14	0	8	0

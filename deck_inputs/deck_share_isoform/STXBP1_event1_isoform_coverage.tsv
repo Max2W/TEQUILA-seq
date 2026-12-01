@@ -1,0 +1,11 @@
+# STXBP1 exon chr9:127642469-127642563; canonical ENST00000373299.5; with the exon ENST00000704680.1 (20 exons, same exon chain as canonical + exon: True)
+sample_id	reads_with_exon	full_length_with_exon	reads_skipping	full_length_skipping
+Zymo_A	0	0	212	0
+Zymo_B	6	0	1237	65
+Zymo_C	0	0	48	0
+Zymo_D	6	0	113	6
+Genotek_A	0	0	29	0
+Genotek_B	0	0	1489	10
+Genotek_C	0	0	44	0
+Genotek_D	0	0	20	0
+all	12	0	3192	81

@@ -1,0 +1,1594 @@
+set	sample_id	length_bin_start	reads
+All panel genes	Zymo_A	150	21
+All panel genes	Zymo_A	200	113
+All panel genes	Zymo_A	250	203
+All panel genes	Zymo_A	300	345
+All panel genes	Zymo_A	350	656
+All panel genes	Zymo_A	400	1979
+All panel genes	Zymo_A	450	4660
+All panel genes	Zymo_A	500	11280
+All panel genes	Zymo_A	550	27360
+All panel genes	Zymo_A	600	40155
+All panel genes	Zymo_A	650	52038
+All panel genes	Zymo_A	700	47818
+All panel genes	Zymo_A	750	138335
+All panel genes	Zymo_A	800	38302
+All panel genes	Zymo_A	850	17275
+All panel genes	Zymo_A	900	19872
+All panel genes	Zymo_A	950	20130
+All panel genes	Zymo_A	1000	13626
+All panel genes	Zymo_A	1050	11412
+All panel genes	Zymo_A	1100	10236
+All panel genes	Zymo_A	1150	7717
+All panel genes	Zymo_A	1200	6760
+All panel genes	Zymo_A	1250	5504
+All panel genes	Zymo_A	1300	4895
+All panel genes	Zymo_A	1350	3912
+All panel genes	Zymo_A	1400	4419
+All panel genes	Zymo_A	1450	3879
+All panel genes	Zymo_A	1500	4044
+All panel genes	Zymo_A	1550	5491
+All panel genes	Zymo_A	1600	2608
+All panel genes	Zymo_A	1650	2030
+All panel genes	Zymo_A	1700	1718
+All panel genes	Zymo_A	1750	1461
+All panel genes	Zymo_A	1800	1486
+All panel genes	Zymo_A	1850	2888
+All panel genes	Zymo_A	1900	1608
+All panel genes	Zymo_A	1950	4502
+All panel genes	Zymo_A	2000	7852
+All panel genes	Zymo_A	2050	1374
+All panel genes	Zymo_A	2100	3205
+All panel genes	Zymo_A	2150	762
+All panel genes	Zymo_A	2200	644
+All panel genes	Zymo_A	2250	660
+All panel genes	Zymo_A	2300	568
+All panel genes	Zymo_A	2350	427
+All panel genes	Zymo_A	2400	516
+All panel genes	Zymo_A	2450	573
+All panel genes	Zymo_A	2500	355
+All panel genes	Zymo_A	2550	325
+All panel genes	Zymo_A	2600	279
+All panel genes	Zymo_A	2650	336
+All panel genes	Zymo_A	2700	266
+All panel genes	Zymo_A	2750	182
+All panel genes	Zymo_A	2800	199
+All panel genes	Zymo_A	2850	182
+All panel genes	Zymo_A	2900	298
+All panel genes	Zymo_A	2950	471
+All panel genes	Zymo_A	3000	131
+All panel genes	Zymo_A	3050	98
+All panel genes	Zymo_A	3100	176
+All panel genes	Zymo_A	3150	115
+All panel genes	Zymo_A	3200	67
+All panel genes	Zymo_A	3250	44
+All panel genes	Zymo_A	3300	47
+All panel genes	Zymo_A	3350	52
+All panel genes	Zymo_A	3400	35
+All panel genes	Zymo_A	3450	40
+All panel genes	Zymo_A	3500	34
+All panel genes	Zymo_A	3550	23
+All panel genes	Zymo_A	3600	31
+All panel genes	Zymo_A	3650	29
+All panel genes	Zymo_A	3700	35
+All panel genes	Zymo_A	3750	20
+All panel genes	Zymo_A	3800	18
+All panel genes	Zymo_A	3850	16
+All panel genes	Zymo_A	3900	21
+All panel genes	Zymo_A	3950	20
+All panel genes	Zymo_A	4000	14
+All panel genes	Zymo_A	4050	10
+All panel genes	Zymo_A	4100	10
+All panel genes	Zymo_A	4150	14
+All panel genes	Zymo_A	4200	3
+All panel genes	Zymo_A	4250	6
+All panel genes	Zymo_A	4300	5
+All panel genes	Zymo_A	4350	5
+All panel genes	Zymo_A	4400	8
+All panel genes	Zymo_A	4450	5
+All panel genes	Zymo_A	4500	6
+All panel genes	Zymo_A	4550	7
+All panel genes	Zymo_A	4600	5
+All panel genes	Zymo_A	4650	6
+All panel genes	Zymo_A	4700	8
+All panel genes	Zymo_A	4750	11
+All panel genes	Zymo_A	4800	1
+All panel genes	Zymo_A	4850	3
+All panel genes	Zymo_A	4900	6
+All panel genes	Zymo_A	4950	2
+All panel genes	Zymo_A	5000	5
+All panel genes	Zymo_A	5050	2
+All panel genes	Zymo_A	5100	6
+All panel genes	Zymo_A	5150	1
+All panel genes	Zymo_A	5200	2
+All panel genes	Zymo_A	5250	3
+All panel genes	Zymo_A	5300	1
+All panel genes	Zymo_A	5350	1
+All panel genes	Zymo_A	5400	1
+All panel genes	Zymo_A	5450	1
+All panel genes	Zymo_A	5600	1
+All panel genes	Zymo_A	5650	1
+All panel genes	Zymo_A	5700	1
+All panel genes	Zymo_A	5750	1
+All panel genes	Zymo_A	5850	1
+All panel genes	Zymo_A	5900	3
+All panel genes	Zymo_A	6000	1
+All panel genes	Zymo_A	6050	1
+All panel genes	Zymo_A	6150	1
+All panel genes	Zymo_A	6350	2
+All panel genes	Zymo_A	6450	2
+All panel genes	Zymo_A	6500	2
+All panel genes	Zymo_A	6550	1
+All panel genes	Zymo_A	6600	2
+All panel genes	Zymo_A	6750	1
+All panel genes	Zymo_A	6900	2
+All panel genes	Zymo_A	7100	1
+All panel genes	Zymo_A	7250	1
+All panel genes	Zymo_A	7350	1
+All panel genes	Zymo_A	7400	3
+All panel genes	Zymo_A	7450	1
+All panel genes	Zymo_A	7500	1
+All panel genes	Zymo_A	7600	1
+All panel genes	Zymo_A	7650	1
+All panel genes	Zymo_A	7800	1
+All panel genes	Zymo_A	8100	1
+All panel genes	Zymo_A	8200	1
+All panel genes	Zymo_A	8350	1
+All panel genes	Zymo_A	8400	1
+All panel genes	Zymo_A	8500	1
+All panel genes	Zymo_A	8700	2
+All panel genes	Zymo_A	9000	1
+All panel genes	Zymo_A	9150	1
+All panel genes	Zymo_A	9200	1
+All panel genes	Zymo_A	9550	1
+All panel genes	Zymo_A	9700	1
+All panel genes	Zymo_A	9850	1
+All panel genes	Zymo_A	10100	1
+All panel genes	Zymo_A	10200	1
+All panel genes	Zymo_A	10250	1
+All panel genes	Zymo_A	10600	1
+All panel genes	Zymo_A	10950	1
+All panel genes	Zymo_A	11500	1
+All panel genes	Zymo_A	11600	2
+All panel genes	Zymo_A	11650	1
+All panel genes	Zymo_A	11750	1
+All panel genes	Zymo_A	12000	1
+All panel genes	Zymo_A	12600	1
+All panel genes	Zymo_A	13000	1
+All panel genes	Zymo_A	13350	1
+All panel genes	Zymo_A	13450	1
+All panel genes	Zymo_A	13600	1
+All panel genes	Zymo_A	14800	1
+All panel genes	Zymo_A	15000	1
+All panel genes	Zymo_A	15350	1
+All panel genes	Zymo_A	15600	1
+All panel genes	Zymo_A	15850	1
+All panel genes	Zymo_A	15950	1
+All panel genes	Zymo_A	16200	1
+All panel genes	Zymo_A	16650	1
+All panel genes	Zymo_A	16850	1
+All panel genes	Zymo_A	18000	1
+All panel genes	Zymo_A	18900	1
+All panel genes	Zymo_A	19700	1
+All panel genes	Zymo_A	20200	1
+All panel genes	Zymo_A	20750	1
+All panel genes	Zymo_A	22150	1
+All panel genes	Zymo_A	22300	1
+All panel genes	Zymo_A	22450	2
+All panel genes	Zymo_A	22650	1
+All panel genes	Zymo_A	23250	1
+All panel genes	Zymo_A	23500	1
+All panel genes	Zymo_A	24300	1
+All panel genes	Zymo_A	25450	1
+All panel genes	Zymo_A	26200	1
+All panel genes	Zymo_A	26250	1
+All panel genes	Zymo_A	26550	1
+All panel genes	Zymo_A	27250	1
+All panel genes	Zymo_A	27550	1
+All panel genes	Zymo_A	28200	1
+All panel genes	Zymo_A	28700	1
+All panel genes	Zymo_A	29400	1
+All panel genes	Zymo_A	29450	1
+All panel genes	Zymo_A	30250	1
+All panel genes	Zymo_A	31150	1
+All panel genes	Zymo_A	31300	1
+All panel genes	Zymo_A	39700	1
+All panel genes	Zymo_A	42550	1
+All panel genes	Zymo_B	150	56
+All panel genes	Zymo_B	200	377
+All panel genes	Zymo_B	250	571
+All panel genes	Zymo_B	300	1030
+All panel genes	Zymo_B	350	3022
+All panel genes	Zymo_B	400	12251
+All panel genes	Zymo_B	450	30504
+All panel genes	Zymo_B	500	55121
+All panel genes	Zymo_B	550	106215
+All panel genes	Zymo_B	600	108722
+All panel genes	Zymo_B	650	125174
+All panel genes	Zymo_B	700	102718
+All panel genes	Zymo_B	750	232247
+All panel genes	Zymo_B	800	79941
+All panel genes	Zymo_B	850	54335
+All panel genes	Zymo_B	900	55198
+All panel genes	Zymo_B	950	53155
+All panel genes	Zymo_B	1000	46530
+All panel genes	Zymo_B	1050	37677
+All panel genes	Zymo_B	1100	36227
+All panel genes	Zymo_B	1150	31832
+All panel genes	Zymo_B	1200	25577
+All panel genes	Zymo_B	1250	21695
+All panel genes	Zymo_B	1300	18112
+All panel genes	Zymo_B	1350	15309
+All panel genes	Zymo_B	1400	15840
+All panel genes	Zymo_B	1450	15255
+All panel genes	Zymo_B	1500	15539
+All panel genes	Zymo_B	1550	22875
+All panel genes	Zymo_B	1600	9687
+All panel genes	Zymo_B	1650	7783
+All panel genes	Zymo_B	1700	7004
+All panel genes	Zymo_B	1750	5898
+All panel genes	Zymo_B	1800	5936
+All panel genes	Zymo_B	1850	8983
+All panel genes	Zymo_B	1900	5909
+All panel genes	Zymo_B	1950	13819
+All panel genes	Zymo_B	2000	17661
+All panel genes	Zymo_B	2050	4290
+All panel genes	Zymo_B	2100	9706
+All panel genes	Zymo_B	2150	2733
+All panel genes	Zymo_B	2200	2755
+All panel genes	Zymo_B	2250	2539
+All panel genes	Zymo_B	2300	2255
+All panel genes	Zymo_B	2350	1701
+All panel genes	Zymo_B	2400	1560
+All panel genes	Zymo_B	2450	1845
+All panel genes	Zymo_B	2500	1222
+All panel genes	Zymo_B	2550	1126
+All panel genes	Zymo_B	2600	1021
+All panel genes	Zymo_B	2650	988
+All panel genes	Zymo_B	2700	982
+All panel genes	Zymo_B	2750	592
+All panel genes	Zymo_B	2800	694
+All panel genes	Zymo_B	2850	708
+All panel genes	Zymo_B	2900	1352
+All panel genes	Zymo_B	2950	2558
+All panel genes	Zymo_B	3000	406
+All panel genes	Zymo_B	3050	342
+All panel genes	Zymo_B	3100	616
+All panel genes	Zymo_B	3150	414
+All panel genes	Zymo_B	3200	289
+All panel genes	Zymo_B	3250	223
+All panel genes	Zymo_B	3300	173
+All panel genes	Zymo_B	3350	167
+All panel genes	Zymo_B	3400	139
+All panel genes	Zymo_B	3450	123
+All panel genes	Zymo_B	3500	130
+All panel genes	Zymo_B	3550	99
+All panel genes	Zymo_B	3600	86
+All panel genes	Zymo_B	3650	93
+All panel genes	Zymo_B	3700	99
+All panel genes	Zymo_B	3750	80
+All panel genes	Zymo_B	3800	74
+All panel genes	Zymo_B	3850	72
+All panel genes	Zymo_B	3900	61
+All panel genes	Zymo_B	3950	33
+All panel genes	Zymo_B	4000	46
+All panel genes	Zymo_B	4050	45
+All panel genes	Zymo_B	4100	31
+All panel genes	Zymo_B	4150	37
+All panel genes	Zymo_B	4200	29
+All panel genes	Zymo_B	4250	23
+All panel genes	Zymo_B	4300	21
+All panel genes	Zymo_B	4350	27
+All panel genes	Zymo_B	4400	19
+All panel genes	Zymo_B	4450	28
+All panel genes	Zymo_B	4500	21
+All panel genes	Zymo_B	4550	22
+All panel genes	Zymo_B	4600	6
+All panel genes	Zymo_B	4650	14
+All panel genes	Zymo_B	4700	16
+All panel genes	Zymo_B	4750	16
+All panel genes	Zymo_B	4800	12
+All panel genes	Zymo_B	4850	15
+All panel genes	Zymo_B	4900	13
+All panel genes	Zymo_B	4950	16
+All panel genes	Zymo_B	5000	10
+All panel genes	Zymo_B	5050	6
+All panel genes	Zymo_B	5100	4
+All panel genes	Zymo_B	5150	7
+All panel genes	Zymo_B	5200	6
+All panel genes	Zymo_B	5250	6
+All panel genes	Zymo_B	5300	3
+All panel genes	Zymo_B	5350	8
+All panel genes	Zymo_B	5400	3
+All panel genes	Zymo_B	5450	5
+All panel genes	Zymo_B	5500	7
+All panel genes	Zymo_B	5550	6
+All panel genes	Zymo_B	5600	1
+All panel genes	Zymo_B	5650	5
+All panel genes	Zymo_B	5700	10
+All panel genes	Zymo_B	5750	5
+All panel genes	Zymo_B	5800	2
+All panel genes	Zymo_B	5850	5
+All panel genes	Zymo_B	5900	1
+All panel genes	Zymo_B	6000	2
+All panel genes	Zymo_B	6050	1
+All panel genes	Zymo_B	6100	2
+All panel genes	Zymo_B	6200	1
+All panel genes	Zymo_B	6250	1
+All panel genes	Zymo_B	6300	2
+All panel genes	Zymo_B	6350	3
+All panel genes	Zymo_B	6400	4
+All panel genes	Zymo_B	6450	1
+All panel genes	Zymo_B	6500	2
+All panel genes	Zymo_B	6550	1
+All panel genes	Zymo_B	6600	1
+All panel genes	Zymo_B	6650	1
+All panel genes	Zymo_B	6700	2
+All panel genes	Zymo_B	6750	1
+All panel genes	Zymo_B	6800	1
+All panel genes	Zymo_B	6900	2
+All panel genes	Zymo_B	6950	2
+All panel genes	Zymo_B	7000	1
+All panel genes	Zymo_B	7100	1
+All panel genes	Zymo_B	7300	3
+All panel genes	Zymo_B	7400	1
+All panel genes	Zymo_B	7450	3
+All panel genes	Zymo_B	7500	2
+All panel genes	Zymo_B	7550	2
+All panel genes	Zymo_B	7600	1
+All panel genes	Zymo_B	7700	1
+All panel genes	Zymo_B	7750	1
+All panel genes	Zymo_B	7800	1
+All panel genes	Zymo_B	7850	1
+All panel genes	Zymo_B	7950	1
+All panel genes	Zymo_B	8000	1
+All panel genes	Zymo_B	8050	2
+All panel genes	Zymo_B	8100	2
+All panel genes	Zymo_B	8200	1
+All panel genes	Zymo_B	8300	1
+All panel genes	Zymo_B	8450	1
+All panel genes	Zymo_B	8500	1
+All panel genes	Zymo_B	8550	2
+All panel genes	Zymo_B	8600	1
+All panel genes	Zymo_B	8650	1
+All panel genes	Zymo_B	8950	1
+All panel genes	Zymo_B	9000	2
+All panel genes	Zymo_B	9050	1
+All panel genes	Zymo_B	9300	1
+All panel genes	Zymo_B	9350	1
+All panel genes	Zymo_B	9400	1
+All panel genes	Zymo_B	9450	1
+All panel genes	Zymo_B	9500	1
+All panel genes	Zymo_B	9650	1
+All panel genes	Zymo_B	9750	1
+All panel genes	Zymo_B	9850	1
+All panel genes	Zymo_B	9900	1
+All panel genes	Zymo_B	10150	1
+All panel genes	Zymo_B	10300	1
+All panel genes	Zymo_B	10400	1
+All panel genes	Zymo_B	10550	1
+All panel genes	Zymo_B	10650	1
+All panel genes	Zymo_B	10750	4
+All panel genes	Zymo_B	10850	1
+All panel genes	Zymo_B	11000	1
+All panel genes	Zymo_B	11350	1
+All panel genes	Zymo_B	11450	1
+All panel genes	Zymo_B	11500	1
+All panel genes	Zymo_B	11700	1
+All panel genes	Zymo_B	11850	1
+All panel genes	Zymo_B	11900	3
+All panel genes	Zymo_B	12100	1
+All panel genes	Zymo_B	12150	2
+All panel genes	Zymo_B	12250	1
+All panel genes	Zymo_B	12300	3
+All panel genes	Zymo_B	12500	1
+All panel genes	Zymo_B	12850	2
+All panel genes	Zymo_B	13000	1
+All panel genes	Zymo_B	13100	2
+All panel genes	Zymo_B	13150	1
+All panel genes	Zymo_B	13250	1
+All panel genes	Zymo_B	13350	1
+All panel genes	Zymo_B	13500	2
+All panel genes	Zymo_B	13550	1
+All panel genes	Zymo_B	13750	1
+All panel genes	Zymo_B	13850	2
+All panel genes	Zymo_B	14050	2
+All panel genes	Zymo_B	14150	3
+All panel genes	Zymo_B	14200	1
+All panel genes	Zymo_B	14300	2
+All panel genes	Zymo_B	14650	2
+All panel genes	Zymo_B	14700	1
+All panel genes	Zymo_B	14750	1
+All panel genes	Zymo_B	14800	1
+All panel genes	Zymo_B	15000	2
+All panel genes	Zymo_B	15050	1
+All panel genes	Zymo_B	15150	1
+All panel genes	Zymo_B	15300	1
+All panel genes	Zymo_B	15350	2
+All panel genes	Zymo_B	15450	1
+All panel genes	Zymo_B	15500	2
+All panel genes	Zymo_B	15650	1
+All panel genes	Zymo_B	15800	1
+All panel genes	Zymo_B	15850	1
+All panel genes	Zymo_B	16200	1
+All panel genes	Zymo_B	16300	1
+All panel genes	Zymo_B	16400	1
+All panel genes	Zymo_B	16450	2
+All panel genes	Zymo_B	16550	1
+All panel genes	Zymo_B	16600	1
+All panel genes	Zymo_B	16750	1
+All panel genes	Zymo_B	16800	2
+All panel genes	Zymo_B	17100	1
+All panel genes	Zymo_B	17150	1
+All panel genes	Zymo_B	17200	1
+All panel genes	Zymo_B	17400	2
+All panel genes	Zymo_B	17600	1
+All panel genes	Zymo_B	17650	1
+All panel genes	Zymo_B	17850	1
+All panel genes	Zymo_B	17950	1
+All panel genes	Zymo_B	18050	2
+All panel genes	Zymo_B	18250	1
+All panel genes	Zymo_B	18350	2
+All panel genes	Zymo_B	18400	1
+All panel genes	Zymo_B	18600	1
+All panel genes	Zymo_B	18700	3
+All panel genes	Zymo_B	18750	1
+All panel genes	Zymo_B	18900	1
+All panel genes	Zymo_B	18950	1
+All panel genes	Zymo_B	19200	1
+All panel genes	Zymo_B	19400	1
+All panel genes	Zymo_B	19450	2
+All panel genes	Zymo_B	19650	2
+All panel genes	Zymo_B	20050	1
+All panel genes	Zymo_B	20150	1
+All panel genes	Zymo_B	20300	1
+All panel genes	Zymo_B	20450	1
+All panel genes	Zymo_B	20650	1
+All panel genes	Zymo_B	20900	1
+All panel genes	Zymo_B	20950	1
+All panel genes	Zymo_B	21150	1
+All panel genes	Zymo_B	21250	1
+All panel genes	Zymo_B	21400	1
+All panel genes	Zymo_B	21450	1
+All panel genes	Zymo_B	21500	1
+All panel genes	Zymo_B	21650	1
+All panel genes	Zymo_B	22100	1
+All panel genes	Zymo_B	22250	1
+All panel genes	Zymo_B	22350	1
+All panel genes	Zymo_B	22500	1
+All panel genes	Zymo_B	22600	1
+All panel genes	Zymo_B	22900	1
+All panel genes	Zymo_B	23100	1
+All panel genes	Zymo_B	23450	1
+All panel genes	Zymo_B	23650	1
+All panel genes	Zymo_B	23700	1
+All panel genes	Zymo_B	23900	1
+All panel genes	Zymo_B	24150	1
+All panel genes	Zymo_B	24250	1
+All panel genes	Zymo_B	24450	1
+All panel genes	Zymo_B	24550	1
+All panel genes	Zymo_B	24900	1
+All panel genes	Zymo_B	24950	1
+All panel genes	Zymo_B	25000	1
+All panel genes	Zymo_B	25300	1
+All panel genes	Zymo_B	25350	1
+All panel genes	Zymo_B	25400	1
+All panel genes	Zymo_B	25450	2
+All panel genes	Zymo_B	25700	2
+All panel genes	Zymo_B	25900	1
+All panel genes	Zymo_B	25950	1
+All panel genes	Zymo_B	26050	1
+All panel genes	Zymo_B	26100	1
+All panel genes	Zymo_B	26200	1
+All panel genes	Zymo_B	26650	1
+All panel genes	Zymo_B	26950	1
+All panel genes	Zymo_B	27200	1
+All panel genes	Zymo_B	27250	1
+All panel genes	Zymo_B	27300	2
+All panel genes	Zymo_B	27350	1
+All panel genes	Zymo_B	27500	1
+All panel genes	Zymo_B	28000	1
+All panel genes	Zymo_B	28100	1
+All panel genes	Zymo_B	28200	1
+All panel genes	Zymo_B	28450	1
+All panel genes	Zymo_B	28550	1
+All panel genes	Zymo_B	29000	1
+All panel genes	Zymo_B	29500	1
+All panel genes	Zymo_B	30250	1
+All panel genes	Zymo_B	30900	1
+All panel genes	Zymo_B	31050	1
+All panel genes	Zymo_B	31100	1
+All panel genes	Zymo_B	31200	1
+All panel genes	Zymo_B	31300	1
+All panel genes	Zymo_B	32350	1
+All panel genes	Zymo_B	32450	1
+All panel genes	Zymo_B	33200	1
+All panel genes	Zymo_B	33650	1
+All panel genes	Zymo_B	33900	1
+All panel genes	Zymo_B	34200	1
+All panel genes	Zymo_B	34800	1
+All panel genes	Zymo_B	35400	3
+All panel genes	Zymo_B	35500	1
+All panel genes	Zymo_B	36100	1
+All panel genes	Zymo_B	36600	1
+All panel genes	Zymo_B	36900	1
+All panel genes	Zymo_B	38650	1
+All panel genes	Zymo_B	40300	1
+All panel genes	Zymo_B	41300	1
+All panel genes	Zymo_B	45450	1
+All panel genes	Zymo_B	48600	1
+All panel genes	Zymo_B	50800	1
+All panel genes	Zymo_B	75150	1
+All panel genes	Zymo_C	150	8
+All panel genes	Zymo_C	200	73
+All panel genes	Zymo_C	250	115
+All panel genes	Zymo_C	300	218
+All panel genes	Zymo_C	350	484
+All panel genes	Zymo_C	400	2474
+All panel genes	Zymo_C	450	5256
+All panel genes	Zymo_C	500	8601
+All panel genes	Zymo_C	550	19745
+All panel genes	Zymo_C	600	20246
+All panel genes	Zymo_C	650	32555
+All panel genes	Zymo_C	700	18467
+All panel genes	Zymo_C	750	90059
+All panel genes	Zymo_C	800	18214
+All panel genes	Zymo_C	850	5543
+All panel genes	Zymo_C	900	6157
+All panel genes	Zymo_C	950	6511
+All panel genes	Zymo_C	1000	5794
+All panel genes	Zymo_C	1050	5338
+All panel genes	Zymo_C	1100	4045
+All panel genes	Zymo_C	1150	3251
+All panel genes	Zymo_C	1200	2710
+All panel genes	Zymo_C	1250	2606
+All panel genes	Zymo_C	1300	1885
+All panel genes	Zymo_C	1350	1540
+All panel genes	Zymo_C	1400	1810
+All panel genes	Zymo_C	1450	2011
+All panel genes	Zymo_C	1500	2209
+All panel genes	Zymo_C	1550	3394
+All panel genes	Zymo_C	1600	971
+All panel genes	Zymo_C	1650	803
+All panel genes	Zymo_C	1700	1075
+All panel genes	Zymo_C	1750	835
+All panel genes	Zymo_C	1800	702
+All panel genes	Zymo_C	1850	1624
+All panel genes	Zymo_C	1900	894
+All panel genes	Zymo_C	1950	2848
+All panel genes	Zymo_C	2000	6172
+All panel genes	Zymo_C	2050	528
+All panel genes	Zymo_C	2100	1277
+All panel genes	Zymo_C	2150	344
+All panel genes	Zymo_C	2200	353
+All panel genes	Zymo_C	2250	327
+All panel genes	Zymo_C	2300	304
+All panel genes	Zymo_C	2350	212
+All panel genes	Zymo_C	2400	225
+All panel genes	Zymo_C	2450	326
+All panel genes	Zymo_C	2500	210
+All panel genes	Zymo_C	2550	133
+All panel genes	Zymo_C	2600	121
+All panel genes	Zymo_C	2650	149
+All panel genes	Zymo_C	2700	214
+All panel genes	Zymo_C	2750	74
+All panel genes	Zymo_C	2800	98
+All panel genes	Zymo_C	2850	94
+All panel genes	Zymo_C	2900	215
+All panel genes	Zymo_C	2950	335
+All panel genes	Zymo_C	3000	50
+All panel genes	Zymo_C	3050	35
+All panel genes	Zymo_C	3100	69
+All panel genes	Zymo_C	3150	67
+All panel genes	Zymo_C	3200	34
+All panel genes	Zymo_C	3250	25
+All panel genes	Zymo_C	3300	20
+All panel genes	Zymo_C	3350	23
+All panel genes	Zymo_C	3400	21
+All panel genes	Zymo_C	3450	18
+All panel genes	Zymo_C	3500	21
+All panel genes	Zymo_C	3550	15
+All panel genes	Zymo_C	3600	14
+All panel genes	Zymo_C	3650	13
+All panel genes	Zymo_C	3700	16
+All panel genes	Zymo_C	3750	20
+All panel genes	Zymo_C	3800	10
+All panel genes	Zymo_C	3850	7
+All panel genes	Zymo_C	3900	5
+All panel genes	Zymo_C	3950	9
+All panel genes	Zymo_C	4000	9
+All panel genes	Zymo_C	4050	6
+All panel genes	Zymo_C	4100	7
+All panel genes	Zymo_C	4150	5
+All panel genes	Zymo_C	4200	4
+All panel genes	Zymo_C	4250	3
+All panel genes	Zymo_C	4300	3
+All panel genes	Zymo_C	4350	3
+All panel genes	Zymo_C	4400	7
+All panel genes	Zymo_C	4450	4
+All panel genes	Zymo_C	4500	6
+All panel genes	Zymo_C	4550	2
+All panel genes	Zymo_C	4600	1
+All panel genes	Zymo_C	4650	3
+All panel genes	Zymo_C	4750	3
+All panel genes	Zymo_C	4850	1
+All panel genes	Zymo_C	4900	1
+All panel genes	Zymo_C	4950	2
+All panel genes	Zymo_C	5000	2
+All panel genes	Zymo_C	5100	1
+All panel genes	Zymo_C	5200	1
+All panel genes	Zymo_C	5250	1
+All panel genes	Zymo_C	5400	1
+All panel genes	Zymo_C	5650	2
+All panel genes	Zymo_C	5700	1
+All panel genes	Zymo_C	5800	1
+All panel genes	Zymo_C	5900	1
+All panel genes	Zymo_C	6250	2
+All panel genes	Zymo_C	6600	1
+All panel genes	Zymo_C	7050	1
+All panel genes	Zymo_C	7350	1
+All panel genes	Zymo_C	7850	1
+All panel genes	Zymo_C	8800	1
+All panel genes	Zymo_C	9200	1
+All panel genes	Zymo_C	9700	1
+All panel genes	Zymo_C	9950	1
+All panel genes	Zymo_C	14600	1
+All panel genes	Zymo_C	14750	1
+All panel genes	Zymo_C	15250	1
+All panel genes	Zymo_C	15600	1
+All panel genes	Zymo_C	17150	1
+All panel genes	Zymo_C	20900	1
+All panel genes	Zymo_C	21700	1
+All panel genes	Zymo_C	21950	1
+All panel genes	Zymo_C	22100	1
+All panel genes	Zymo_C	22150	1
+All panel genes	Zymo_C	23900	1
+All panel genes	Zymo_C	25800	1
+All panel genes	Zymo_C	35200	1
+All panel genes	Zymo_C	41250	1
+All panel genes	Zymo_C	52900	1
+All panel genes	Zymo_D	150	30
+All panel genes	Zymo_D	200	197
+All panel genes	Zymo_D	250	253
+All panel genes	Zymo_D	300	465
+All panel genes	Zymo_D	350	672
+All panel genes	Zymo_D	400	2371
+All panel genes	Zymo_D	450	6130
+All panel genes	Zymo_D	500	12039
+All panel genes	Zymo_D	550	29595
+All panel genes	Zymo_D	600	36716
+All panel genes	Zymo_D	650	80219
+All panel genes	Zymo_D	700	39440
+All panel genes	Zymo_D	750	179998
+All panel genes	Zymo_D	800	33213
+All panel genes	Zymo_D	850	17508
+All panel genes	Zymo_D	900	22918
+All panel genes	Zymo_D	950	24373
+All panel genes	Zymo_D	1000	24284
+All panel genes	Zymo_D	1050	21900
+All panel genes	Zymo_D	1100	16796
+All panel genes	Zymo_D	1150	14283
+All panel genes	Zymo_D	1200	12540
+All panel genes	Zymo_D	1250	12083
+All panel genes	Zymo_D	1300	9439
+All panel genes	Zymo_D	1350	7823
+All panel genes	Zymo_D	1400	9249
+All panel genes	Zymo_D	1450	10393
+All panel genes	Zymo_D	1500	10123
+All panel genes	Zymo_D	1550	13348
+All panel genes	Zymo_D	1600	6622
+All panel genes	Zymo_D	1650	5141
+All panel genes	Zymo_D	1700	5998
+All panel genes	Zymo_D	1750	4462
+All panel genes	Zymo_D	1800	4403
+All panel genes	Zymo_D	1850	10807
+All panel genes	Zymo_D	1900	5093
+All panel genes	Zymo_D	1950	14149
+All panel genes	Zymo_D	2000	28316
+All panel genes	Zymo_D	2050	3682
+All panel genes	Zymo_D	2100	7489
+All panel genes	Zymo_D	2150	2233
+All panel genes	Zymo_D	2200	3034
+All panel genes	Zymo_D	2250	2608
+All panel genes	Zymo_D	2300	2703
+All panel genes	Zymo_D	2350	1541
+All panel genes	Zymo_D	2400	1733
+All panel genes	Zymo_D	2450	2396
+All panel genes	Zymo_D	2500	1295
+All panel genes	Zymo_D	2550	1036
+All panel genes	Zymo_D	2600	1073
+All panel genes	Zymo_D	2650	1469
+All panel genes	Zymo_D	2700	1993
+All panel genes	Zymo_D	2750	705
+All panel genes	Zymo_D	2800	1075
+All panel genes	Zymo_D	2850	823
+All panel genes	Zymo_D	2900	1528
+All panel genes	Zymo_D	2950	2222
+All panel genes	Zymo_D	3000	454
+All panel genes	Zymo_D	3050	396
+All panel genes	Zymo_D	3100	446
+All panel genes	Zymo_D	3150	306
+All panel genes	Zymo_D	3200	248
+All panel genes	Zymo_D	3250	166
+All panel genes	Zymo_D	3300	209
+All panel genes	Zymo_D	3350	169
+All panel genes	Zymo_D	3400	141
+All panel genes	Zymo_D	3450	172
+All panel genes	Zymo_D	3500	165
+All panel genes	Zymo_D	3550	121
+All panel genes	Zymo_D	3600	95
+All panel genes	Zymo_D	3650	121
+All panel genes	Zymo_D	3700	115
+All panel genes	Zymo_D	3750	114
+All panel genes	Zymo_D	3800	86
+All panel genes	Zymo_D	3850	95
+All panel genes	Zymo_D	3900	90
+All panel genes	Zymo_D	3950	51
+All panel genes	Zymo_D	4000	54
+All panel genes	Zymo_D	4050	43
+All panel genes	Zymo_D	4100	45
+All panel genes	Zymo_D	4150	25
+All panel genes	Zymo_D	4200	35
+All panel genes	Zymo_D	4250	40
+All panel genes	Zymo_D	4300	32
+All panel genes	Zymo_D	4350	19
+All panel genes	Zymo_D	4400	24
+All panel genes	Zymo_D	4450	27
+All panel genes	Zymo_D	4500	26
+All panel genes	Zymo_D	4550	29
+All panel genes	Zymo_D	4600	25
+All panel genes	Zymo_D	4650	16
+All panel genes	Zymo_D	4700	14
+All panel genes	Zymo_D	4750	28
+All panel genes	Zymo_D	4800	14
+All panel genes	Zymo_D	4850	19
+All panel genes	Zymo_D	4900	13
+All panel genes	Zymo_D	4950	10
+All panel genes	Zymo_D	5000	16
+All panel genes	Zymo_D	5050	14
+All panel genes	Zymo_D	5100	12
+All panel genes	Zymo_D	5150	9
+All panel genes	Zymo_D	5200	14
+All panel genes	Zymo_D	5250	13
+All panel genes	Zymo_D	5300	10
+All panel genes	Zymo_D	5350	3
+All panel genes	Zymo_D	5400	2
+All panel genes	Zymo_D	5450	2
+All panel genes	Zymo_D	5500	3
+All panel genes	Zymo_D	5550	4
+All panel genes	Zymo_D	5600	6
+All panel genes	Zymo_D	5650	1
+All panel genes	Zymo_D	5700	5
+All panel genes	Zymo_D	5750	2
+All panel genes	Zymo_D	5800	4
+All panel genes	Zymo_D	5850	8
+All panel genes	Zymo_D	5900	1
+All panel genes	Zymo_D	6000	3
+All panel genes	Zymo_D	6050	1
+All panel genes	Zymo_D	6100	2
+All panel genes	Zymo_D	6250	1
+All panel genes	Zymo_D	6350	1
+All panel genes	Zymo_D	6450	1
+All panel genes	Zymo_D	6500	2
+All panel genes	Zymo_D	6550	2
+All panel genes	Zymo_D	6600	1
+All panel genes	Zymo_D	6700	1
+All panel genes	Zymo_D	6850	2
+All panel genes	Zymo_D	6900	1
+All panel genes	Zymo_D	6950	1
+All panel genes	Zymo_D	7050	1
+All panel genes	Zymo_D	7100	1
+All panel genes	Zymo_D	7200	1
+All panel genes	Zymo_D	7300	1
+All panel genes	Zymo_D	7400	1
+All panel genes	Zymo_D	7550	1
+All panel genes	Zymo_D	8300	1
+All panel genes	Zymo_D	8850	1
+All panel genes	Zymo_D	8950	2
+All panel genes	Zymo_D	9850	1
+All panel genes	Zymo_D	9950	1
+All panel genes	Zymo_D	10150	1
+All panel genes	Zymo_D	10250	1
+All panel genes	Zymo_D	10350	1
+All panel genes	Zymo_D	10700	1
+All panel genes	Zymo_D	10800	1
+All panel genes	Zymo_D	10900	1
+All panel genes	Zymo_D	11400	1
+All panel genes	Zymo_D	11950	1
+All panel genes	Zymo_D	12000	1
+All panel genes	Zymo_D	12250	2
+All panel genes	Zymo_D	12350	1
+All panel genes	Zymo_D	12700	1
+All panel genes	Zymo_D	13750	1
+All panel genes	Zymo_D	14150	1
+All panel genes	Zymo_D	14500	1
+All panel genes	Zymo_D	14700	1
+All panel genes	Zymo_D	15200	1
+All panel genes	Zymo_D	15350	1
+All panel genes	Zymo_D	15600	1
+All panel genes	Zymo_D	15650	1
+All panel genes	Zymo_D	15900	1
+All panel genes	Zymo_D	16200	1
+All panel genes	Zymo_D	16650	1
+All panel genes	Zymo_D	16700	1
+All panel genes	Zymo_D	17200	1
+All panel genes	Zymo_D	17800	1
+All panel genes	Zymo_D	18000	1
+All panel genes	Zymo_D	18500	1
+All panel genes	Zymo_D	19050	1
+All panel genes	Zymo_D	19700	1
+All panel genes	Zymo_D	20000	1
+All panel genes	Zymo_D	20150	1
+All panel genes	Zymo_D	20550	2
+All panel genes	Zymo_D	22300	1
+All panel genes	Zymo_D	22450	1
+All panel genes	Zymo_D	22900	1
+All panel genes	Zymo_D	23550	1
+All panel genes	Zymo_D	23900	1
+All panel genes	Zymo_D	26300	1
+All panel genes	Zymo_D	28500	1
+All panel genes	Zymo_D	31550	1
+All panel genes	Zymo_D	31900	1
+All panel genes	Zymo_D	35050	1
+All panel genes	Zymo_D	36650	1
+All panel genes	Zymo_D	38000	1
+All panel genes	Zymo_D	38400	1
+All panel genes	Zymo_D	39900	1
+All panel genes	Zymo_D	42750	1
+All panel genes	Zymo_D	47350	1
+All panel genes	Genotek_A	150	8
+All panel genes	Genotek_A	200	36
+All panel genes	Genotek_A	250	57
+All panel genes	Genotek_A	300	121
+All panel genes	Genotek_A	350	411
+All panel genes	Genotek_A	400	2099
+All panel genes	Genotek_A	450	3700
+All panel genes	Genotek_A	500	5449
+All panel genes	Genotek_A	550	8222
+All panel genes	Genotek_A	600	9549
+All panel genes	Genotek_A	650	11560
+All panel genes	Genotek_A	700	9057
+All panel genes	Genotek_A	750	53100
+All panel genes	Genotek_A	800	10398
+All panel genes	Genotek_A	850	2755
+All panel genes	Genotek_A	900	2748
+All panel genes	Genotek_A	950	2331
+All panel genes	Genotek_A	1000	1621
+All panel genes	Genotek_A	1050	1470
+All panel genes	Genotek_A	1100	1198
+All panel genes	Genotek_A	1150	984
+All panel genes	Genotek_A	1200	816
+All panel genes	Genotek_A	1250	846
+All panel genes	Genotek_A	1300	650
+All panel genes	Genotek_A	1350	558
+All panel genes	Genotek_A	1400	557
+All panel genes	Genotek_A	1450	420
+All panel genes	Genotek_A	1500	537
+All panel genes	Genotek_A	1550	640
+All panel genes	Genotek_A	1600	221
+All panel genes	Genotek_A	1650	192
+All panel genes	Genotek_A	1700	187
+All panel genes	Genotek_A	1750	111
+All panel genes	Genotek_A	1800	134
+All panel genes	Genotek_A	1850	196
+All panel genes	Genotek_A	1900	116
+All panel genes	Genotek_A	1950	371
+All panel genes	Genotek_A	2000	548
+All panel genes	Genotek_A	2050	70
+All panel genes	Genotek_A	2100	167
+All panel genes	Genotek_A	2150	26
+All panel genes	Genotek_A	2200	45
+All panel genes	Genotek_A	2250	29
+All panel genes	Genotek_A	2300	15
+All panel genes	Genotek_A	2350	33
+All panel genes	Genotek_A	2400	18
+All panel genes	Genotek_A	2450	27
+All panel genes	Genotek_A	2500	16
+All panel genes	Genotek_A	2550	22
+All panel genes	Genotek_A	2600	11
+All panel genes	Genotek_A	2650	7
+All panel genes	Genotek_A	2700	10
+All panel genes	Genotek_A	2750	9
+All panel genes	Genotek_A	2800	9
+All panel genes	Genotek_A	2850	8
+All panel genes	Genotek_A	2900	17
+All panel genes	Genotek_A	2950	9
+All panel genes	Genotek_A	3000	5
+All panel genes	Genotek_A	3050	5
+All panel genes	Genotek_A	3100	7
+All panel genes	Genotek_A	3150	3
+All panel genes	Genotek_A	3200	1
+All panel genes	Genotek_A	3250	3
+All panel genes	Genotek_A	3300	3
+All panel genes	Genotek_A	3350	2
+All panel genes	Genotek_A	3400	4
+All panel genes	Genotek_A	3450	6
+All panel genes	Genotek_A	3500	2
+All panel genes	Genotek_A	3600	1
+All panel genes	Genotek_A	3700	3
+All panel genes	Genotek_A	3750	2
+All panel genes	Genotek_A	3850	3
+All panel genes	Genotek_A	3900	2
+All panel genes	Genotek_A	4000	1
+All panel genes	Genotek_A	4050	3
+All panel genes	Genotek_A	4150	2
+All panel genes	Genotek_A	4300	2
+All panel genes	Genotek_A	4350	3
+All panel genes	Genotek_A	4600	1
+All panel genes	Genotek_A	4750	1
+All panel genes	Genotek_A	5150	2
+All panel genes	Genotek_A	6350	1
+All panel genes	Genotek_A	6550	1
+All panel genes	Genotek_A	7900	1
+All panel genes	Genotek_A	9250	1
+All panel genes	Genotek_A	9950	1
+All panel genes	Genotek_A	10150	1
+All panel genes	Genotek_A	10650	1
+All panel genes	Genotek_A	12400	1
+All panel genes	Genotek_A	13650	1
+All panel genes	Genotek_A	15650	1
+All panel genes	Genotek_A	15700	1
+All panel genes	Genotek_A	18000	1
+All panel genes	Genotek_A	19700	1
+All panel genes	Genotek_A	20250	1
+All panel genes	Genotek_A	22050	1
+All panel genes	Genotek_A	23050	1
+All panel genes	Genotek_A	28000	1
+All panel genes	Genotek_B	150	32
+All panel genes	Genotek_B	200	223
+All panel genes	Genotek_B	250	416
+All panel genes	Genotek_B	300	765
+All panel genes	Genotek_B	350	2075
+All panel genes	Genotek_B	400	10160
+All panel genes	Genotek_B	450	21937
+All panel genes	Genotek_B	500	42107
+All panel genes	Genotek_B	550	107137
+All panel genes	Genotek_B	600	117099
+All panel genes	Genotek_B	650	144704
+All panel genes	Genotek_B	700	120081
+All panel genes	Genotek_B	750	269441
+All panel genes	Genotek_B	800	93361
+All panel genes	Genotek_B	850	60294
+All panel genes	Genotek_B	900	56117
+All panel genes	Genotek_B	950	52132
+All panel genes	Genotek_B	1000	39403
+All panel genes	Genotek_B	1050	29258
+All panel genes	Genotek_B	1100	27958
+All panel genes	Genotek_B	1150	24526
+All panel genes	Genotek_B	1200	19188
+All panel genes	Genotek_B	1250	15657
+All panel genes	Genotek_B	1300	11400
+All panel genes	Genotek_B	1350	9094
+All panel genes	Genotek_B	1400	9120
+All panel genes	Genotek_B	1450	8485
+All panel genes	Genotek_B	1500	7689
+All panel genes	Genotek_B	1550	11417
+All panel genes	Genotek_B	1600	4544
+All panel genes	Genotek_B	1650	3575
+All panel genes	Genotek_B	1700	2734
+All panel genes	Genotek_B	1750	2124
+All panel genes	Genotek_B	1800	1897
+All panel genes	Genotek_B	1850	2313
+All panel genes	Genotek_B	1900	1502
+All panel genes	Genotek_B	1950	3526
+All panel genes	Genotek_B	2000	3401
+All panel genes	Genotek_B	2050	981
+All panel genes	Genotek_B	2100	2492
+All panel genes	Genotek_B	2150	517
+All panel genes	Genotek_B	2200	505
+All panel genes	Genotek_B	2250	399
+All panel genes	Genotek_B	2300	377
+All panel genes	Genotek_B	2350	254
+All panel genes	Genotek_B	2400	232
+All panel genes	Genotek_B	2450	167
+All panel genes	Genotek_B	2500	144
+All panel genes	Genotek_B	2550	141
+All panel genes	Genotek_B	2600	110
+All panel genes	Genotek_B	2650	114
+All panel genes	Genotek_B	2700	84
+All panel genes	Genotek_B	2750	76
+All panel genes	Genotek_B	2800	62
+All panel genes	Genotek_B	2850	60
+All panel genes	Genotek_B	2900	68
+All panel genes	Genotek_B	2950	65
+All panel genes	Genotek_B	3000	34
+All panel genes	Genotek_B	3050	43
+All panel genes	Genotek_B	3100	38
+All panel genes	Genotek_B	3150	25
+All panel genes	Genotek_B	3200	19
+All panel genes	Genotek_B	3250	13
+All panel genes	Genotek_B	3300	20
+All panel genes	Genotek_B	3350	11
+All panel genes	Genotek_B	3400	13
+All panel genes	Genotek_B	3450	13
+All panel genes	Genotek_B	3500	4
+All panel genes	Genotek_B	3550	10
+All panel genes	Genotek_B	3600	6
+All panel genes	Genotek_B	3650	11
+All panel genes	Genotek_B	3700	7
+All panel genes	Genotek_B	3750	7
+All panel genes	Genotek_B	3800	6
+All panel genes	Genotek_B	3850	7
+All panel genes	Genotek_B	3900	6
+All panel genes	Genotek_B	3950	3
+All panel genes	Genotek_B	4000	5
+All panel genes	Genotek_B	4050	3
+All panel genes	Genotek_B	4100	3
+All panel genes	Genotek_B	4150	5
+All panel genes	Genotek_B	4200	4
+All panel genes	Genotek_B	4250	2
+All panel genes	Genotek_B	4300	3
+All panel genes	Genotek_B	4350	3
+All panel genes	Genotek_B	4400	2
+All panel genes	Genotek_B	4450	1
+All panel genes	Genotek_B	4500	2
+All panel genes	Genotek_B	4550	3
+All panel genes	Genotek_B	4650	4
+All panel genes	Genotek_B	4700	2
+All panel genes	Genotek_B	4750	1
+All panel genes	Genotek_B	4800	3
+All panel genes	Genotek_B	4850	4
+All panel genes	Genotek_B	4900	2
+All panel genes	Genotek_B	5100	3
+All panel genes	Genotek_B	5150	1
+All panel genes	Genotek_B	5200	1
+All panel genes	Genotek_B	5300	2
+All panel genes	Genotek_B	5350	1
+All panel genes	Genotek_B	5400	1
+All panel genes	Genotek_B	5450	1
+All panel genes	Genotek_B	5600	3
+All panel genes	Genotek_B	5650	1
+All panel genes	Genotek_B	5800	2
+All panel genes	Genotek_B	5900	1
+All panel genes	Genotek_B	5950	1
+All panel genes	Genotek_B	6100	1
+All panel genes	Genotek_B	6250	1
+All panel genes	Genotek_B	6300	3
+All panel genes	Genotek_B	6650	1
+All panel genes	Genotek_B	6700	1
+All panel genes	Genotek_B	6950	1
+All panel genes	Genotek_B	7000	1
+All panel genes	Genotek_B	7050	1
+All panel genes	Genotek_B	7100	1
+All panel genes	Genotek_B	7250	3
+All panel genes	Genotek_B	7300	1
+All panel genes	Genotek_B	7350	1
+All panel genes	Genotek_B	7500	1
+All panel genes	Genotek_B	7800	1
+All panel genes	Genotek_B	7850	2
+All panel genes	Genotek_B	7950	1
+All panel genes	Genotek_B	8000	1
+All panel genes	Genotek_B	8200	1
+All panel genes	Genotek_B	8250	1
+All panel genes	Genotek_B	8300	1
+All panel genes	Genotek_B	8400	3
+All panel genes	Genotek_B	8750	2
+All panel genes	Genotek_B	8900	1
+All panel genes	Genotek_B	9100	1
+All panel genes	Genotek_B	9150	1
+All panel genes	Genotek_B	9650	1
+All panel genes	Genotek_B	9700	1
+All panel genes	Genotek_B	9800	1
+All panel genes	Genotek_B	10200	1
+All panel genes	Genotek_B	10550	2
+All panel genes	Genotek_B	10600	1
+All panel genes	Genotek_B	10700	1
+All panel genes	Genotek_B	10850	1
+All panel genes	Genotek_B	11000	1
+All panel genes	Genotek_B	11500	1
+All panel genes	Genotek_B	11650	1
+All panel genes	Genotek_B	11900	1
+All panel genes	Genotek_B	12350	1
+All panel genes	Genotek_B	12650	1
+All panel genes	Genotek_B	12700	1
+All panel genes	Genotek_B	12900	1
+All panel genes	Genotek_B	13150	1
+All panel genes	Genotek_B	13200	1
+All panel genes	Genotek_B	13450	2
+All panel genes	Genotek_B	13700	1
+All panel genes	Genotek_B	13750	2
+All panel genes	Genotek_B	14000	1
+All panel genes	Genotek_B	14100	1
+All panel genes	Genotek_B	14550	1
+All panel genes	Genotek_B	14600	2
+All panel genes	Genotek_B	15500	1
+All panel genes	Genotek_B	16350	1
+All panel genes	Genotek_B	16450	1
+All panel genes	Genotek_B	16750	2
+All panel genes	Genotek_B	16800	1
+All panel genes	Genotek_B	17000	1
+All panel genes	Genotek_B	17400	1
+All panel genes	Genotek_B	17600	1
+All panel genes	Genotek_B	17750	1
+All panel genes	Genotek_B	17950	1
+All panel genes	Genotek_B	18100	1
+All panel genes	Genotek_B	18250	1
+All panel genes	Genotek_B	18700	1
+All panel genes	Genotek_B	18800	1
+All panel genes	Genotek_B	18850	1
+All panel genes	Genotek_B	19200	1
+All panel genes	Genotek_B	19350	1
+All panel genes	Genotek_B	20100	1
+All panel genes	Genotek_B	20200	1
+All panel genes	Genotek_B	20550	1
+All panel genes	Genotek_B	20850	2
+All panel genes	Genotek_B	20900	1
+All panel genes	Genotek_B	21000	1
+All panel genes	Genotek_B	21400	1
+All panel genes	Genotek_B	21550	1
+All panel genes	Genotek_B	22050	1
+All panel genes	Genotek_B	22300	2
+All panel genes	Genotek_B	22450	1
+All panel genes	Genotek_B	22850	1
+All panel genes	Genotek_B	23900	2
+All panel genes	Genotek_B	24100	1
+All panel genes	Genotek_B	24150	1
+All panel genes	Genotek_B	24550	1
+All panel genes	Genotek_B	25050	1
+All panel genes	Genotek_B	25500	2
+All panel genes	Genotek_B	26700	1
+All panel genes	Genotek_B	26850	1
+All panel genes	Genotek_B	27150	1
+All panel genes	Genotek_B	27700	1
+All panel genes	Genotek_B	28700	1
+All panel genes	Genotek_B	29250	1
+All panel genes	Genotek_B	30600	1
+All panel genes	Genotek_B	30900	1
+All panel genes	Genotek_B	31100	1
+All panel genes	Genotek_B	34000	1
+All panel genes	Genotek_B	36050	1
+All panel genes	Genotek_B	43850	1
+All panel genes	Genotek_B	44350	1
+All panel genes	Genotek_C	150	5
+All panel genes	Genotek_C	200	16
+All panel genes	Genotek_C	250	38
+All panel genes	Genotek_C	300	60
+All panel genes	Genotek_C	350	104
+All panel genes	Genotek_C	400	265
+All panel genes	Genotek_C	450	410
+All panel genes	Genotek_C	500	885
+All panel genes	Genotek_C	550	3196
+All panel genes	Genotek_C	600	5273
+All panel genes	Genotek_C	650	11562
+All panel genes	Genotek_C	700	9235
+All panel genes	Genotek_C	750	54600
+All panel genes	Genotek_C	800	7251
+All panel genes	Genotek_C	850	2238
+All panel genes	Genotek_C	900	1905
+All panel genes	Genotek_C	950	1952
+All panel genes	Genotek_C	1000	2066
+All panel genes	Genotek_C	1050	1928
+All panel genes	Genotek_C	1100	1359
+All panel genes	Genotek_C	1150	1521
+All panel genes	Genotek_C	1200	1169
+All panel genes	Genotek_C	1250	926
+All panel genes	Genotek_C	1300	638
+All panel genes	Genotek_C	1350	648
+All panel genes	Genotek_C	1400	662
+All panel genes	Genotek_C	1450	738
+All panel genes	Genotek_C	1500	716
+All panel genes	Genotek_C	1550	1048
+All panel genes	Genotek_C	1600	427
+All panel genes	Genotek_C	1650	382
+All panel genes	Genotek_C	1700	266
+All panel genes	Genotek_C	1750	195
+All panel genes	Genotek_C	1800	195
+All panel genes	Genotek_C	1850	477
+All panel genes	Genotek_C	1900	135
+All panel genes	Genotek_C	1950	612
+All panel genes	Genotek_C	2000	1218
+All panel genes	Genotek_C	2050	95
+All panel genes	Genotek_C	2100	183
+All panel genes	Genotek_C	2150	46
+All panel genes	Genotek_C	2200	38
+All panel genes	Genotek_C	2250	36
+All panel genes	Genotek_C	2300	39
+All panel genes	Genotek_C	2350	19
+All panel genes	Genotek_C	2400	20
+All panel genes	Genotek_C	2450	25
+All panel genes	Genotek_C	2500	26
+All panel genes	Genotek_C	2550	14
+All panel genes	Genotek_C	2600	16
+All panel genes	Genotek_C	2650	19
+All panel genes	Genotek_C	2700	26
+All panel genes	Genotek_C	2750	6
+All panel genes	Genotek_C	2800	9
+All panel genes	Genotek_C	2850	9
+All panel genes	Genotek_C	2900	6
+All panel genes	Genotek_C	2950	9
+All panel genes	Genotek_C	3000	2
+All panel genes	Genotek_C	3050	2
+All panel genes	Genotek_C	3100	3
+All panel genes	Genotek_C	3150	4
+All panel genes	Genotek_C	3200	1
+All panel genes	Genotek_C	3250	3
+All panel genes	Genotek_C	3300	3
+All panel genes	Genotek_C	3350	6
+All panel genes	Genotek_C	3400	5
+All panel genes	Genotek_C	3450	2
+All panel genes	Genotek_C	3500	2
+All panel genes	Genotek_C	3550	1
+All panel genes	Genotek_C	3650	3
+All panel genes	Genotek_C	3750	2
+All panel genes	Genotek_C	3800	1
+All panel genes	Genotek_C	4000	1
+All panel genes	Genotek_C	4050	2
+All panel genes	Genotek_C	4150	2
+All panel genes	Genotek_C	4300	2
+All panel genes	Genotek_C	4350	1
+All panel genes	Genotek_C	4450	1
+All panel genes	Genotek_C	5400	1
+All panel genes	Genotek_C	5850	1
+All panel genes	Genotek_C	6200	1
+All panel genes	Genotek_C	6250	1
+All panel genes	Genotek_C	6400	1
+All panel genes	Genotek_C	8150	1
+All panel genes	Genotek_C	10550	1
+All panel genes	Genotek_C	17200	1
+All panel genes	Genotek_C	17750	1
+All panel genes	Genotek_C	22850	1
+All panel genes	Genotek_C	25650	1
+All panel genes	Genotek_C	27000	1
+All panel genes	Genotek_C	39600	1
+All panel genes	Genotek_D	150	19
+All panel genes	Genotek_D	200	59
+All panel genes	Genotek_D	250	116
+All panel genes	Genotek_D	300	238
+All panel genes	Genotek_D	350	1312
+All panel genes	Genotek_D	400	7425
+All panel genes	Genotek_D	450	12364
+All panel genes	Genotek_D	500	14856
+All panel genes	Genotek_D	550	30318
+All panel genes	Genotek_D	600	25846
+All panel genes	Genotek_D	650	29041
+All panel genes	Genotek_D	700	20517
+All panel genes	Genotek_D	750	84645
+All panel genes	Genotek_D	800	16379
+All panel genes	Genotek_D	850	5748
+All panel genes	Genotek_D	900	5065
+All panel genes	Genotek_D	950	4473
+All panel genes	Genotek_D	1000	4032
+All panel genes	Genotek_D	1050	3115
+All panel genes	Genotek_D	1100	2802
+All panel genes	Genotek_D	1150	2490
+All panel genes	Genotek_D	1200	1899
+All panel genes	Genotek_D	1250	1871
+All panel genes	Genotek_D	1300	1330
+All panel genes	Genotek_D	1350	1036
+All panel genes	Genotek_D	1400	987
+All panel genes	Genotek_D	1450	889
+All panel genes	Genotek_D	1500	754
+All panel genes	Genotek_D	1550	954
+All panel genes	Genotek_D	1600	341
+All panel genes	Genotek_D	1650	296
+All panel genes	Genotek_D	1700	256
+All panel genes	Genotek_D	1750	238
+All panel genes	Genotek_D	1800	207
+All panel genes	Genotek_D	1850	374
+All panel genes	Genotek_D	1900	173
+All panel genes	Genotek_D	1950	462
+All panel genes	Genotek_D	2000	783
+All panel genes	Genotek_D	2050	85
+All panel genes	Genotek_D	2100	148
+All panel genes	Genotek_D	2150	58
+All panel genes	Genotek_D	2200	49
+All panel genes	Genotek_D	2250	60
+All panel genes	Genotek_D	2300	37
+All panel genes	Genotek_D	2350	18
+All panel genes	Genotek_D	2400	28
+All panel genes	Genotek_D	2450	33
+All panel genes	Genotek_D	2500	17
+All panel genes	Genotek_D	2550	11
+All panel genes	Genotek_D	2600	19
+All panel genes	Genotek_D	2650	11
+All panel genes	Genotek_D	2700	16
+All panel genes	Genotek_D	2750	9
+All panel genes	Genotek_D	2800	6
+All panel genes	Genotek_D	2850	4
+All panel genes	Genotek_D	2900	7
+All panel genes	Genotek_D	2950	9
+All panel genes	Genotek_D	3000	5
+All panel genes	Genotek_D	3050	4
+All panel genes	Genotek_D	3100	6
+All panel genes	Genotek_D	3150	6
+All panel genes	Genotek_D	3200	2
+All panel genes	Genotek_D	3250	4
+All panel genes	Genotek_D	3300	6
+All panel genes	Genotek_D	3350	5
+All panel genes	Genotek_D	3400	1
+All panel genes	Genotek_D	3450	4
+All panel genes	Genotek_D	3500	3
+All panel genes	Genotek_D	3550	1
+All panel genes	Genotek_D	3600	2
+All panel genes	Genotek_D	3650	3
+All panel genes	Genotek_D	3700	2
+All panel genes	Genotek_D	3750	1
+All panel genes	Genotek_D	3800	2
+All panel genes	Genotek_D	3900	1
+All panel genes	Genotek_D	3950	1
+All panel genes	Genotek_D	4200	1
+All panel genes	Genotek_D	4250	2
+All panel genes	Genotek_D	4500	2
+All panel genes	Genotek_D	4700	1
+All panel genes	Genotek_D	4750	1
+All panel genes	Genotek_D	4800	1
+All panel genes	Genotek_D	4850	1
+All panel genes	Genotek_D	4950	1
+All panel genes	Genotek_D	5000	1
+All panel genes	Genotek_D	5150	1
+All panel genes	Genotek_D	5200	1
+All panel genes	Genotek_D	5350	1
+All panel genes	Genotek_D	5450	1
+All panel genes	Genotek_D	5500	1
+All panel genes	Genotek_D	5700	1
+All panel genes	Genotek_D	5800	1
+All panel genes	Genotek_D	5950	1
+All panel genes	Genotek_D	6250	1
+All panel genes	Genotek_D	7400	1
+All panel genes	Genotek_D	7850	1
+All panel genes	Genotek_D	8300	1
+All panel genes	Genotek_D	8400	1
+All panel genes	Genotek_D	8450	1
+All panel genes	Genotek_D	8900	1
+All panel genes	Genotek_D	9700	1
+All panel genes	Genotek_D	10150	1
+All panel genes	Genotek_D	10500	1
+All panel genes	Genotek_D	11300	1
+All panel genes	Genotek_D	12050	1
+All panel genes	Genotek_D	13250	1
+All panel genes	Genotek_D	13650	1
+All panel genes	Genotek_D	16650	1
+All panel genes	Genotek_D	16900	1
+All panel genes	Genotek_D	17600	1
+All panel genes	Genotek_D	17950	1
+All panel genes	Genotek_D	20050	2
+All panel genes	Genotek_D	20900	1
+All panel genes	Genotek_D	21650	1
+All panel genes	Genotek_D	21750	1
+All panel genes	Genotek_D	22350	1
+All panel genes	Genotek_D	23900	1
+All panel genes	Genotek_D	25150	1
+All panel genes	Genotek_D	26800	1
+All panel genes	Genotek_D	31500	1
+All panel genes	Genotek_D	33050	1
+All panel genes	Genotek_D	35450	1
+All panel genes	Genotek_D	51150	1
+STXBP1	Zymo_A	300	2
+STXBP1	Zymo_A	350	2
+STXBP1	Zymo_A	400	3
+STXBP1	Zymo_A	450	3
+STXBP1	Zymo_A	500	21
+STXBP1	Zymo_A	550	12
+STXBP1	Zymo_A	600	30
+STXBP1	Zymo_A	650	27
+STXBP1	Zymo_A	700	69
+STXBP1	Zymo_A	750	56
+STXBP1	Zymo_A	800	35
+STXBP1	Zymo_A	850	1
+STXBP1	Zymo_A	900	9
+STXBP1	Zymo_A	950	11
+STXBP1	Zymo_A	1000	70
+STXBP1	Zymo_A	1050	29
+STXBP1	Zymo_A	1100	23
+STXBP1	Zymo_A	1150	4
+STXBP1	Zymo_A	1200	2
+STXBP1	Zymo_A	1250	9
+STXBP1	Zymo_A	1300	8
+STXBP1	Zymo_A	1550	1
+STXBP1	Zymo_A	1600	1
+STXBP1	Zymo_A	1700	1
+STXBP1	Zymo_A	1750	7
+STXBP1	Zymo_A	2000	1
+STXBP1	Zymo_B	150	1
+STXBP1	Zymo_B	250	2
+STXBP1	Zymo_B	300	6
+STXBP1	Zymo_B	350	12
+STXBP1	Zymo_B	400	19
+STXBP1	Zymo_B	450	67
+STXBP1	Zymo_B	500	205
+STXBP1	Zymo_B	550	224
+STXBP1	Zymo_B	600	251
+STXBP1	Zymo_B	650	238
+STXBP1	Zymo_B	700	325
+STXBP1	Zymo_B	750	330
+STXBP1	Zymo_B	800	97
+STXBP1	Zymo_B	850	64
+STXBP1	Zymo_B	900	84
+STXBP1	Zymo_B	950	92
+STXBP1	Zymo_B	1000	417
+STXBP1	Zymo_B	1050	189
+STXBP1	Zymo_B	1100	96
+STXBP1	Zymo_B	1150	60
+STXBP1	Zymo_B	1200	44
+STXBP1	Zymo_B	1250	57
+STXBP1	Zymo_B	1300	25
+STXBP1	Zymo_B	1350	16
+STXBP1	Zymo_B	1400	31
+STXBP1	Zymo_B	1450	27
+STXBP1	Zymo_B	1500	11
+STXBP1	Zymo_B	1550	13
+STXBP1	Zymo_B	1600	16
+STXBP1	Zymo_B	1650	18
+STXBP1	Zymo_B	1700	2
+STXBP1	Zymo_B	1750	4
+STXBP1	Zymo_B	1800	29
+STXBP1	Zymo_B	1850	11
+STXBP1	Zymo_B	1900	5
+STXBP1	Zymo_B	1950	5
+STXBP1	Zymo_B	2000	7
+STXBP1	Zymo_B	2050	8
+STXBP1	Zymo_B	2100	15
+STXBP1	Zymo_B	2150	5
+STXBP1	Zymo_B	2200	8
+STXBP1	Zymo_B	2250	6
+STXBP1	Zymo_B	2300	11
+STXBP1	Zymo_B	2350	13
+STXBP1	Zymo_B	2400	3
+STXBP1	Zymo_B	2450	2
+STXBP1	Zymo_B	2550	1
+STXBP1	Zymo_B	2600	2
+STXBP1	Zymo_B	2650	1
+STXBP1	Zymo_B	2700	2
+STXBP1	Zymo_B	2750	1
+STXBP1	Zymo_B	2800	3
+STXBP1	Zymo_B	2850	1
+STXBP1	Zymo_B	2900	3
+STXBP1	Zymo_B	2950	2
+STXBP1	Zymo_B	3000	1
+STXBP1	Zymo_B	3100	2
+STXBP1	Zymo_B	3150	1
+STXBP1	Zymo_B	3200	1
+STXBP1	Zymo_B	3250	1
+STXBP1	Zymo_B	3300	2
+STXBP1	Zymo_B	3350	2
+STXBP1	Zymo_B	3600	1
+STXBP1	Zymo_B	3800	4
+STXBP1	Zymo_B	3950	2
+STXBP1	Zymo_B	4000	1
+STXBP1	Zymo_C	200	1
+STXBP1	Zymo_C	300	1
+STXBP1	Zymo_C	400	4
+STXBP1	Zymo_C	450	6
+STXBP1	Zymo_C	500	29
+STXBP1	Zymo_C	550	10
+STXBP1	Zymo_C	600	10
+STXBP1	Zymo_C	650	3
+STXBP1	Zymo_C	700	4
+STXBP1	Zymo_C	750	7
+STXBP1	Zymo_C	850	2
+STXBP1	Zymo_C	900	3
+STXBP1	Zymo_C	950	6
+STXBP1	Zymo_C	1000	18
+STXBP1	Zymo_C	1050	1
+STXBP1	Zymo_C	1100	8
+STXBP1	Zymo_C	1300	3
+STXBP1	Zymo_C	1450	5
+STXBP1	Zymo_C	1500	3
+STXBP1	Zymo_D	200	1
+STXBP1	Zymo_D	300	1
+STXBP1	Zymo_D	400	2
+STXBP1	Zymo_D	450	1
+STXBP1	Zymo_D	500	8
+STXBP1	Zymo_D	550	14
+STXBP1	Zymo_D	600	27
+STXBP1	Zymo_D	650	17
+STXBP1	Zymo_D	700	21
+STXBP1	Zymo_D	750	10
+STXBP1	Zymo_D	800	5
+STXBP1	Zymo_D	850	17
+STXBP1	Zymo_D	900	26
+STXBP1	Zymo_D	950	6
+STXBP1	Zymo_D	1000	32
+STXBP1	Zymo_D	1050	30
+STXBP1	Zymo_D	1100	4
+STXBP1	Zymo_D	1150	15
+STXBP1	Zymo_D	1200	4
+STXBP1	Zymo_D	1300	1
+STXBP1	Zymo_D	1350	1
+STXBP1	Zymo_D	1450	12
+STXBP1	Zymo_D	1500	1
+STXBP1	Zymo_D	1550	1
+STXBP1	Zymo_D	1600	1
+STXBP1	Zymo_D	1650	2
+STXBP1	Zymo_D	1750	1
+STXBP1	Zymo_D	1800	3
+STXBP1	Zymo_D	1850	1
+STXBP1	Zymo_D	2100	3
+STXBP1	Zymo_D	2150	2
+STXBP1	Zymo_D	2950	1
+STXBP1	Genotek_A	400	1
+STXBP1	Genotek_A	450	8
+STXBP1	Genotek_A	500	9
+STXBP1	Genotek_A	550	8
+STXBP1	Genotek_A	600	19
+STXBP1	Genotek_A	650	8
+STXBP1	Genotek_A	700	3
+STXBP1	Genotek_A	750	7
+STXBP1	Genotek_A	800	4
+STXBP1	Genotek_A	850	9
+STXBP1	Genotek_A	900	13
+STXBP1	Genotek_A	950	1
+STXBP1	Genotek_A	1000	7
+STXBP1	Genotek_A	1050	3
+STXBP1	Genotek_A	1100	6
+STXBP1	Genotek_A	1150	3
+STXBP1	Genotek_A	1350	1
+STXBP1	Genotek_A	1400	1
+STXBP1	Genotek_A	3450	1
+STXBP1	Genotek_B	200	3
+STXBP1	Genotek_B	250	1
+STXBP1	Genotek_B	300	5
+STXBP1	Genotek_B	350	3
+STXBP1	Genotek_B	400	13
+STXBP1	Genotek_B	450	49
+STXBP1	Genotek_B	500	134
+STXBP1	Genotek_B	550	251
+STXBP1	Genotek_B	600	232
+STXBP1	Genotek_B	650	262
+STXBP1	Genotek_B	700	485
+STXBP1	Genotek_B	750	474
+STXBP1	Genotek_B	800	91
+STXBP1	Genotek_B	850	73
+STXBP1	Genotek_B	900	83
+STXBP1	Genotek_B	950	93
+STXBP1	Genotek_B	1000	339
+STXBP1	Genotek_B	1050	164
+STXBP1	Genotek_B	1100	73
+STXBP1	Genotek_B	1150	39
+STXBP1	Genotek_B	1200	44
+STXBP1	Genotek_B	1250	11
+STXBP1	Genotek_B	1300	11
+STXBP1	Genotek_B	1350	6
+STXBP1	Genotek_B	1450	5
+STXBP1	Genotek_B	1500	9
+STXBP1	Genotek_B	1550	7
+STXBP1	Genotek_B	1600	1
+STXBP1	Genotek_B	1650	2
+STXBP1	Genotek_B	1700	6
+STXBP1	Genotek_B	1750	5
+STXBP1	Genotek_B	1800	10
+STXBP1	Genotek_B	1850	1
+STXBP1	Genotek_B	2000	3
+STXBP1	Genotek_B	2050	1
+STXBP1	Genotek_B	2700	1
+STXBP1	Genotek_B	2900	1
+STXBP1	Genotek_B	25500	1
+STXBP1	Genotek_C	500	1
+STXBP1	Genotek_C	550	4
+STXBP1	Genotek_C	600	18
+STXBP1	Genotek_C	650	4
+STXBP1	Genotek_C	700	32
+STXBP1	Genotek_C	800	1
+STXBP1	Genotek_C	950	1
+STXBP1	Genotek_C	1000	23
+STXBP1	Genotek_C	1050	3
+STXBP1	Genotek_C	1200	1
+STXBP1	Genotek_C	1700	1
+STXBP1	Genotek_D	400	2
+STXBP1	Genotek_D	450	14
+STXBP1	Genotek_D	500	27
+STXBP1	Genotek_D	550	15
+STXBP1	Genotek_D	600	2
+STXBP1	Genotek_D	650	14
+STXBP1	Genotek_D	700	19
+STXBP1	Genotek_D	750	3
+STXBP1	Genotek_D	800	10
+STXBP1	Genotek_D	1000	7
+STXBP1	Genotek_D	1050	1
+STXBP1	Genotek_D	1450	1
+SYNGAP1	Zymo_A	1250	1
+SYNGAP1	Zymo_A	1350	12
+SYNGAP1	Zymo_B	600	1
+SYNGAP1	Zymo_B	650	7
+SYNGAP1	Zymo_B	850	1
+SYNGAP1	Zymo_B	900	2
+SYNGAP1	Zymo_C	550	1
+SYNGAP1	Zymo_C	750	1
+SYNGAP1	Zymo_D	1350	2
+SYNGAP1	Zymo_D	1600	1
+SYNGAP1	Zymo_D	1650	1
+SYNGAP1	Zymo_D	1700	4
+SYNGAP1	Zymo_D	1950	4
+SYNGAP1	Zymo_D	2000	1
+SYNGAP1	Genotek_C	1200	1
+SYNGAP1	Genotek_D	2100	1
