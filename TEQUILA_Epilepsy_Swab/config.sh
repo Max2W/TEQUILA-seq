@@ -19,10 +19,12 @@ RESULTS_DIR="${PROJECT_DIR}/results"
 LOG_DIR="${PROJECT_DIR}/logs"
 
 # ---------------------------------------------------------------------------
-# Software installed by the earlier EIF2AK3 setup (kept in home, used read-only):
-# conda environments, FIRE, AMALGAM, pixi
+# Software: conda environments, FIRE, AMALGAM, pixi. On scratch (home has little space). The analysis
+# environment is made by 00b_analysis_env.sh. The pipeline environment, AMALGAM and FIRE were installed by the
+# earlier EIF2AK3 setup in a home folder that no longer exists; they are needed only to rerun steps 01-06
+# (alignment and isoform calling), whose outputs are kept in ${PROJECT_DIR}.
 # ---------------------------------------------------------------------------
-SHARED_DIR="${SHARED_DIR:-/home/wangf3/feng/projects/TEQUILA_EIF2AK3}"
+SHARED_DIR="${SHARED_DIR:-/scr1/users/wangf3/TEQUILA_shared}"
 PIPELINE_ENV="${SHARED_DIR}/TEQUILA-seq/conda_env"
 ANALYSIS_ENV="${SHARED_DIR}/envs/analysis"
 AMALGAM_ENV="${SHARED_DIR}/envs/amalgam"
