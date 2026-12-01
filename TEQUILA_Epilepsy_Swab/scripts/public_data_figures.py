@@ -117,11 +117,28 @@ def martorella(args):
     return {"rin": dict(rin), "qc": {n: (f, t) for n, f, t in qc}, "omim": dict(omim), "ours": ours}
 
 
+SHORT = {"Nucleus accumbens basal ganglia": "Nucleus accumbens", "Caudate basal ganglia": "Caudate",
+         "Putamen basal ganglia": "Putamen", "Anterior cingulate cortex BA24": "Anterior cingulate",
+         "Frontal Cortex BA9": "Frontal cortex", "Cerebellar Hemisphere": "Cerebellar hemisphere",
+         "Spinal cord cervical c-1": "Spinal cord", "Esophagus Gastroesophageal Junction": "Esophagus GE junction",
+         "Small Intestine Terminal Ileum": "Small intestine", "Skin Not Sun Exposed Suprapubic": "Skin (not sun exp.)",
+         "Skin Sun Exposed Lower leg": "Skin (sun exposed)", "Adipose Visceral Omentum": "Adipose visceral",
+         "Breast Mammary Tissue": "Breast", "Heart Atrial Appendage": "Heart atrium", "Heart Left Ventricle":
+         "Heart ventricle", "Cells Cultured fibroblasts": "Cultured fibroblasts"}
+
+
+def short(name):
+    """shorter GTEx tissue names for the full-tissue box plots (labels take less room)."""
+    for k, v in SHORT.items():
+        name = name.replace(k, v)
+    return name
+
+
 def gtex_box(args, gene):
     d = json.load(open(os.path.join(args.public_dir, "raw", "gtex_v10_samples_{}.json".format(gene))))["data"]
     tissues = sorted(d, key=lambda t: -np.median(t["data"]))
-    fig, ax = plt.subplots(figsize=(12.3, 4.6))
-    fig.subplots_adjust(left=0.06, right=0.955, top=0.95, bottom=0.42)
+    fig, ax = plt.subplots(figsize=(11.0, 4.3))
+    fig.subplots_adjust(left=0.07, right=0.97, top=0.97, bottom=0.42)
     data = [t["data"] for t in tissues]
     bp = ax.boxplot(data, widths=0.7, showfliers=False, patch_artist=True,
                     medianprops=dict(color="black", linewidth=1.0), whiskerprops=dict(linewidth=0.6),
@@ -129,9 +146,12 @@ def gtex_box(args, gene):
     for patch, t in zip(bp["boxes"], tissues):
         patch.set_facecolor(ACCESSIBLE.get(t["tissueSiteDetailId"], (None, "white"))[1])
     ax.set_xticks(range(1, len(tissues) + 1))
-    ax.set_xticklabels([nice(t["tissueSiteDetailId"]) for t in tissues], rotation=-35, ha="left",
-                       rotation_mode="anchor", fontsize=7)
+    ax.set_xticklabels([short(nice(t["tissueSiteDetailId"])) for t in tissues], rotation=-45, ha="left",
+                       rotation_mode="anchor", fontsize=8)
     for lbl, t in zip(ax.get_xticklabels(), tissues):
+        if t["tissueSiteDetailId"].startswith("Brain_"):   # brain in bold black, for comparison
+            lbl.set_fontweight("bold")
+            lbl.set_color("black")
         if t["tissueSiteDetailId"] in ACCESSIBLE:
             lbl.set_fontweight("bold")
             lbl.set_color(ACCESSIBLE[t["tissueSiteDetailId"]][1] if t["tissueSiteDetailId"] != "Minor_Salivary_Gland"
@@ -140,13 +160,16 @@ def gtex_box(args, gene):
     for i, t in enumerate(tissues, 1):
         if t["tissueSiteDetailId"] in ACCESSIBLE:
             ax.axvspan(i - 0.5, i + 0.5, color=ACCESSIBLE[t["tissueSiteDetailId"]][1], alpha=0.25, lw=0, zorder=0)
-    ax.set_ylabel("{} expression (TPM)".format(gene))
+    ax.set_ylabel("{} expression (TPM)".format(gene), fontsize=11)
+    ax.tick_params(axis="y", labelsize=10)
     ax.set_xlim(0.3, len(tissues) + 0.7)
     classic(ax)
     handles = [Patch(facecolor=c, edgecolor="black", linewidth=0.6, label=l) for l, c in ACCESSIBLE.values()]
-    ax.legend(handles=handles, frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.42, 1.0),
-              title="Accessible tissues", title_fontsize=8, ncol=2)
-    save(fig, os.path.join(args.outdir, "public_gtex_{}".format(gene)))
+    ax.legend(handles=handles, frameon=False, fontsize=11, loc="upper center", bbox_to_anchor=(0.45, 1.0),
+              title="Accessible tissues", title_fontsize=11, ncol=2)
+    fig.savefig(os.path.join(args.outdir, "public_gtex_{}.pdf".format(gene)), bbox_inches="tight")
+    fig.savefig(os.path.join(args.outdir, "public_gtex_{}.png".format(gene)), dpi=300, bbox_inches="tight")
+    plt.close(fig)
     return {t["tissueSiteDetailId"]: (float(np.median(t["data"])), len(t["data"])) for t in tissues}
 
 

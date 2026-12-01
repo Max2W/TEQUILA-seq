@@ -47,9 +47,10 @@ def classic(ax):
         ax.spines[side].set_visible(False)
 
 
-def save(fig, path):
-    fig.savefig(path + ".pdf")
-    fig.savefig(path + ".png", dpi=300)
+def save(fig, path, tight=False):
+    bbox = "tight" if tight else None
+    fig.savefig(path + ".pdf", bbox_inches=bbox)
+    fig.savefig(path + ".png", dpi=300, bbox_inches=bbox)
     plt.close(fig)
 
 
@@ -205,8 +206,8 @@ def main():
             rows.append(("kit_pearson_panel", d, "{:.4f}".format(np.corrcoef(panel_log[a], panel_log[b])[0, 1])))
         # kit_scatter_plain: the panel genes only (are the kits alike?); kit_scatter: the target genes highlighted
         for name, highlight in (("kit_scatter_plain", False), ("kit_scatter", True)):
-            fig, axes = plt.subplots(1, len(pairs), figsize=(3.3 * len(pairs), 3.8), squeeze=False)
-            fig.subplots_adjust(left=0.07, right=0.99, top=0.83, bottom=0.17, wspace=0.38)
+            fig, axes = plt.subplots(1, len(pairs), figsize=(3.7 * len(pairs), 3.8), squeeze=False)
+            fig.subplots_adjust(left=0.06, right=0.98, top=0.83, bottom=0.17, wspace=0.42)
             for ax, (d, a, b) in zip(axes[0], pairs):
                 xa, yb = panel_log[a], panel_log[b]
                 ax.scatter(xa, yb, s=6, color=SLATE, alpha=0.6, linewidth=0)
@@ -221,12 +222,12 @@ def main():
                 ax.set_xlim(0, hi)
                 ax.set_ylim(0, hi)
                 na, nb = int((pcounts[a] >= 5).sum()), int((pcounts[b] >= 5).sum())
-                ax.set_title("Donor {}: r = {:.2f}\ngenes with >= 5 reads: {} {}, {} {}".format(
+                ax.set_title("Donor {}: r = {:.2f}\npanel genes with >= 5 reads: {} {}, {} {}".format(
                     d, r, kits[0], na, kits[1], nb), fontsize=10)
                 ax.set_xlabel("{}, log2(CPM + 1)".format(kits[0]), fontsize=10)
                 ax.set_ylabel("{}, log2(CPM + 1)".format(kits[1]), fontsize=10)
                 classic(ax)
-            save(fig, os.path.join(args.outdir, name))
+            save(fig, os.path.join(args.outdir, name), tight=True)
 
     with open(os.path.join(args.outdir, "expression_qc.tsv"), "w") as fh:
         fh.write("measure\tsample_or_pair\tvalue\n")

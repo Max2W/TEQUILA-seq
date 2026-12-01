@@ -22,6 +22,8 @@ STACKED = {"vus"}
 PANEL_YLABEL = {("vus", "a"): "People (%)", ("vus", "b"): "People (%)", ("vus", "c"): "Variants (%)",
                 ("rna", "a"): "Diagnosed by RNA sequencing (%)"}
 XLABEL = {("testing", "b"): "Age at first seizure"}
+WSPACE = {"testing": 0.22}
+BARW = {"testing": 0.82}     # wider bars, smaller gaps between them   # two related panels: close together, so they use the middle of the slide
 YLABEL = {"testing": "Genetic diagnosis (%)", "rna": "Extra diagnoses (%)",
           "tissue": "% of genes expressed"}
 
@@ -43,7 +45,7 @@ def draw(rows, fig_name, outdir):
     widths = [1.6 if stacked[p] else len([r for r in rows if r["panel"] == p]) for p in panels]
     fig, axes = plt.subplots(1, len(panels), figsize=(max(5.0, 1.15 * sum(widths) + 1.6 * len(panels)), 4.6),
                              gridspec_kw={"width_ratios": widths}, squeeze=False)
-    fig.subplots_adjust(left=0.08, right=0.98, top=0.82, bottom=0.27, wspace=0.55)
+    fig.subplots_adjust(left=0.08, right=0.98, top=0.82, bottom=0.27, wspace=WSPACE.get(fig_name, 0.55))
     for ax, p in zip(axes[0], panels):
         rr = [r for r in rows if r["panel"] == p]
         if stacked[p]:
@@ -58,7 +60,7 @@ def draw(rows, fig_name, outdir):
         else:
             x = np.arange(len(rr))
             v = [float(r["value"]) for r in rr]
-            ax.bar(x, v, width=0.62, color=[r["color"] for r in rr])
+            ax.bar(x, v, width=BARW.get(fig_name, 0.62), color=[r["color"] for r in rr])
             for xi, r, vi in zip(x, rr, v):
                 lab = fmt(vi) + ("\n" + r["barlabel"] if r.get("barlabel", "").strip() else "")
                 ax.text(xi, vi + 1.5, lab, ha="center", va="bottom", fontsize=9)

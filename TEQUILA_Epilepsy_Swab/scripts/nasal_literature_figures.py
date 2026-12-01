@@ -199,6 +199,30 @@ def main():
     ax.set_title("c  Buccal cells\n(Rudney 2006, n = 36)", loc="left", fontsize=9, fontweight="bold")
     classic(ax)
     save(fig, os.path.join(args.outdir, "nasal_cells"))
+    # the nasal site and device panel alone (one study, Lai 2015)
+    fig, ax = plt.subplots(figsize=(6.2, 4.2))
+    for i, (rp, sq) in enumerate(zip(resp, squa)):
+        sq = sq or 0.0
+        other = max(0.0, 100 - rp - sq)
+        ax.bar(i, rp, color="#2166AC", width=0.6)
+        ax.bar(i, sq, bottom=rp, color="#EC7B02", width=0.6)
+        if other > 0.5:
+            ax.bar(i, other, bottom=rp + sq, color="#D9D9D9", width=0.6)
+        ax.text(i, rp / 2, "{:.0f}%".format(rp), ha="center", va="center", color="white", fontsize=11)
+        if sq >= 5:
+            ax.text(i, rp + sq / 2, "{:.0f}%".format(sq), ha="center", va="center", fontsize=11)
+    ax.set_xticks(range(3))
+    ax.set_xticklabels(["Swab,\nfront of nostril", "Brush,\nfront of nostril", "Brush, inferior\nturbinate"],
+                       fontsize=10.5)
+    ax.set_ylim(0, 100)
+    ax.set_ylabel("% of cells (median of 12 adults)", fontsize=11)
+    ax.legend(handles=[Patch(color="#2166AC", label="airway (respiratory) epithelial"),
+                       Patch(color="#EC7B02", label="squamous"), Patch(color="#D9D9D9", label="other / not reported")],
+              frameon=False, fontsize=10, loc="upper left", bbox_to_anchor=(1.0, 1.0))
+    classic(ax)
+    fig.savefig(os.path.join(args.outdir, "nasal_cells_site.pdf"), bbox_inches="tight")
+    fig.savefig(os.path.join(args.outdir, "nasal_cells_site.png"), dpi=300, bbox_inches="tight")
+    plt.close(fig)
 
     # ---- success
     rows = []
@@ -237,77 +261,83 @@ def main():
                    "rna": ("enough cells for RNA", "#08519C"), "library_qc": ("RNA library passed QC", "#1B7837")}
         h = 0.5 * len(ped) + 1.5
         fig, ax = plt.subplots(figsize=(8.2, h))
-        fig.subplots_adjust(left=0.36, right=0.74, bottom=1.15 / h, top=1 - 0.15 / h)
+        fig.subplots_adjust(left=0.42, right=0.74, bottom=0.75 / h, top=1 - 0.15 / h)
         for i, r in enumerate(ped):
             v = float(r["value"])
             ax.barh(i, v, color=outcome.get(r["measure"], ("", "#708090"))[1], height=0.65)
-            ax.text(v + 1, i, "{:.0f}%  ({})".format(v, r["n"]), va="center", fontsize=8)
-            ax.annotate(r["study"], xy=(1.18, i), xycoords=("axes fraction", "data"), va="center", fontsize=7.5,
+            ax.text(v + 1, i, "{:.0f}%  ({})".format(v, r["n"]), va="center", fontsize=11)
+            ax.annotate(r["study"], xy=(1.25, i), xycoords=("axes fraction", "data"), va="center", fontsize=11,
                         color="#555555")
             out.append(("pediatric_" + r["measure"], "{} | {}".format(r["age_group"], r["label"]), v, "", "",
                         r["study"]))
         ax.set_yticks(range(len(ped)))
-        ax.set_yticklabels(["{}: {}".format(r["age_group"], r["label"]) for r in ped], fontsize=8)
+        ax.set_yticklabels(["{}: {}".format(r["age_group"], r["label"]) for r in ped], fontsize=11)
+        ax.tick_params(axis="x", labelsize=10.5)
         ax.set_xlim(0, 118)
         ax.set_xticks([0, 25, 50, 75, 100])
-        ax.set_xlabel("% of participants")
+        ax.set_xlabel("% of participants", fontsize=11)
         ax.invert_yaxis()
         used = list(dict.fromkeys(r["measure"] for r in ped))
-        fig.legend(handles=[Patch(color=outcome[m][1], label=outcome[m][0]) for m in used if m in outcome],
-                   frameon=False, ncol=4, fontsize=7.5, loc="lower left", bbox_to_anchor=(0.01, 0.1 / h))
+        ax.legend(handles=[Patch(color=outcome[m][1], label=outcome[m][0]) for m in used if m in outcome],
+                  frameon=False, fontsize=10.5, loc="center left", bbox_to_anchor=(1.9, 0.5), title="Outcome", title_fontsize=10.5, alignment="left")
         classic(ax)
-        save(fig, os.path.join(args.outdir, "nasal_pediatric"))
+        fig.savefig(os.path.join(args.outdir, "nasal_pediatric.pdf"), bbox_inches="tight")
+        fig.savefig(os.path.join(args.outdir, "nasal_pediatric.png"), dpi=300, bbox_inches="tight")
+        plt.close(fig)
 
     # ---- expression of the target genes in nasal brushings (GSE152004)
     if args.expression and os.path.exists(args.expression):
         ex = {r["gene"]: r for r in read_tsv(args.expression) if r["median"] != "NA"}
         targets = [g for g, r in ex.items() if "target" in r["set"]]
         show = targets + [g for g in ("FOXJ1", "SCGB1A1", "KRT5", "KRT13", "PTPRC", "OMP") if g in ex]
-        fig, axes = plt.subplots(1, 2, figsize=(10.6, 3.9), gridspec_kw={"width_ratios": [1.5, 1]})
-        fig.subplots_adjust(left=0.07, right=0.98, bottom=0.2, top=0.86, wspace=0.3)
+        fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.0), gridspec_kw={"width_ratios": [1.5, 1]})
+        fig.subplots_adjust(left=0.07, right=0.98, bottom=0.2, top=0.86, wspace=0.22)
         ax = axes[0]
+        role = {"FOXJ1": "ciliated", "SCGB1A1": "secretory", "KRT5": "basal", "KRT13": "squamous",
+                "PTPRC": "immune", "OMP": "olfactory\nneuron"}
+        top_a = max(float(ex[g]["q90"]) for g in show) * 1.15
         for i, g in enumerate(show):
             r = ex[g]
-            q = [float(r[k]) + 0.01 for k in ("q10", "q25", "median", "q75", "q90")]
-            col = "#2166AC" if g in targets else "#9E9E9E"
+            q = [float(r[k]) for k in ("q10", "q25", "median", "q75", "q90")]
+            col = "#C00000" if g in targets else "#9E9E9E"
             ax.plot([i, i], [q[0], q[4]], color=col, lw=1)
             ax.add_patch(plt.Rectangle((i - 0.3, q[1]), 0.6, q[3] - q[1], facecolor=col, alpha=0.35,
                                        edgecolor=col))
             ax.plot([i - 0.3, i + 0.3], [q[2], q[2]], color=col, lw=2)
-            ax.text(i, q[4] * 1.4, "{:.0f}".format(float(r["median"])) if float(r["median"]) >= 1 else
-                    "{:.1f}".format(float(r["median"])), ha="center", fontsize=7.5)
+            ax.text(i, q[4] + top_a * 0.02, "{:.0f}".format(q[2]) if q[2] >= 1 else "{:.1f}".format(q[2]),
+                    ha="center", va="bottom", fontsize=9)
             out.append(("nasal_cpm_median", g, float(r["median"]), r["q25"], r["q75"], "GSE152004"))
-        ax.set_yscale("log")
+        ax.set_ylim(0, top_a)
         ax.set_xticks(range(len(show)))
-        ax.set_xticklabels(show, fontstyle="italic", rotation=30, ha="right", rotation_mode="anchor")
+        ax.set_xticklabels([g if g in targets else "{}\n({})".format(g, role.get(g, "")) for g in show],
+                           fontstyle="italic", fontsize=9)
         ax.set_xlim(-0.6, len(show) - 0.4)
-        ax.set_ylabel("Counts per million")
-        ax.set_title("a  Target genes and cell markers", loc="left", fontsize=9, fontweight="bold")
+        ax.set_ylabel("Counts per million (CPM)")
+        ax.set_title("a  Target genes (red) and cell-type marker genes", loc="left", fontsize=10,
+                     fontweight="bold")
         classic(ax)
         ax = axes[1]
         pm = np.array([float(r["median"]) for g, r in ex.items() if "panel" in r["set"]])
         bins = np.logspace(-2, 4, 37)
-        ax.hist(np.clip(pm, 0.011, None), bins=bins, color="#708090")
+        ax.hist(np.clip(pm, 0.011, None), bins=bins, color="#B0B8C1")
         ax.set_xscale("log")
-        ax.axvline(10, color="#888888", ls="--", lw=0.8)
         share = (pm >= 10).mean() * 100
         top = ax.get_ylim()[1]
-        ax.set_ylim(0, top * 1.25)
-        ax.text(0.03, 0.40, "<= 0.01\n(incl. not\ndetected)", transform=ax.transAxes, fontsize=7, va="bottom",
-                color="#555555")
+        ax.set_ylim(0, top * 1.3)
         for k, g in enumerate(targets):
             v = float(ex[g]["median"])
-            ax.annotate(g, xy=(v, top * 1.02), xytext=(v * (0.12 if k % 2 == 0 else 8), top * 1.12), ha="center",
-                        fontsize=8, fontstyle="italic", color="#2166AC",
-                        arrowprops=dict(arrowstyle="->", color="#2166AC", lw=0.8))
-        ax.set_xlabel("Median CPM across samples")
-        ax.set_ylabel("Panel genes")
-        ax.set_title("b  {} probe-panel genes".format(len(pm)), loc="left", fontsize=9, fontweight="bold")
+            rank = (pm < v).mean() * 100
+            ax.axvline(v, color="#C00000", lw=1.6)
+            ax.text(v * (0.85 if k == 0 else 1.18), top * (1.22 - 0.0 * k), "{}\n{:.0f} CPM".format(g, v),
+                    ha="right" if k == 0 else "left", va="top", fontsize=9, fontstyle="italic", color="#C00000")
+        ax.set_xlabel("Median CPM across the 695 samples (log scale)")
+        ax.set_ylabel("Number of panel genes")
+        ax.set_title("b  All {} panel genes".format(len(pm)), loc="left", fontsize=10, fontweight="bold")
         classic(ax)
         out.append(("nasal_panel_percent_ge10cpm", "panel", round(share, 1), "", "", "GSE152004"))
-        fig.text(0.07, 0.015, "Nasal airway brushings, n = 695 (GEO GSE152004; Sajuthi 2020); boxes: IQR, line: "
-                              "median, whiskers: 10th-90th percentile", fontsize=7, color="#555555")
-        save(fig, os.path.join(args.outdir, "nasal_expression"))
+        fig.savefig(os.path.join(args.outdir, "nasal_expression.pdf"), bbox_inches="tight")
+        fig.savefig(os.path.join(args.outdir, "nasal_expression.png"), dpi=300, bbox_inches="tight")
+        plt.close(fig)
 
     with open(os.path.join(args.outdir, "nasal_literature_figures.tsv"), "w") as fh:
         fh.write("measure\tlabel\tvalue\tlo\thi\tsource\n")
