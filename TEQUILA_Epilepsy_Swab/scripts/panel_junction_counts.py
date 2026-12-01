@@ -14,8 +14,12 @@ full path, primary alignments):
   intronic_reads             no gap; the read touches no exon
 and, for the canonical transcript (MANE Select, else Ensembl canonical), how many of its junctions are read:
   canonical_junctions, canonical_junctions_ge1, canonical_junctions_ge5 (junctions with >= 1 / >= 5 reads)
-Outputs (--outdir): panel_junction_counts.tsv (gene, sample and the columns above) and
-panel_junction_summary.tsv (per sample totals). Read counts and annotation only; no patient data.
+Read length of the supporting reads (reads with an annotated junction): for all panel genes together and for each
+--length-genes gene, per swab, in 50-nt bins.
+Outputs (--outdir): panel_junction_counts.tsv (gene, sample and the columns above), panel_junction_summary.tsv (per
+sample totals), supporting_read_lengths.tsv (set, sample, bin start, reads), supporting_read_length_summary.tsv
+(reads, quartiles, share of reads >= 1 kb) and supporting_read_lengths.png. Read counts and annotation only; no
+patient data.
 """
 import argparse
 import csv
@@ -30,7 +34,9 @@ ATTR = re.compile(r'(\S+) "([^"]*)"')
 ALIASES = {"SPATA5": "AFG2A"}
 COLS = ["annotated_junction_reads", "other_gap_reads", "within_exon_reads", "exon_intron_reads", "intronic_reads",
         "canonical_junctions", "canonical_junctions_ge1", "canonical_junctions_ge5"]
+LBIN = 50
 _GENES = None
+_LENGTH_GENES = ()
 
 
 def parse_args():
@@ -39,6 +45,7 @@ def parse_args():
     p.add_argument("--sample-sheet", required=True)
     p.add_argument("--gtf", required=True)
     p.add_argument("--panel", required=True, help="panel gene symbols, one per line (# comments allowed)")
+    p.add_argument("--length-genes", default="", help="comma-separated genes with their own read-length histogram")
     p.add_argument("--threads", type=int, default=8)
     p.add_argument("--outdir", required=True)
     return p.parse_args()
@@ -112,6 +119,8 @@ def classify(blocks, exons):
 def count(job):
     sample, path = job
     out = {}
+    lengths = {"All panel genes": Counter()}
+    lengths.update({g: Counter() for g in _LENGTH_GENES})
     with pysam.AlignmentFile(path) as bam:
         refs = set(bam.references)
         for g, rec in _GENES.items():
@@ -133,6 +142,10 @@ def count(job):
                             c["annotated_junction_reads"] += 1
                             for j in hit:
                                 jc[j] += 1
+                            b = (r.infer_read_length() or r.query_length or 0) // LBIN * LBIN
+                            lengths["All panel genes"][b] += 1
+                            if g in lengths:
+                                lengths[g][b] += 1
                         else:
                             c["other_gap_reads"] += 1
                     else:
@@ -142,12 +155,63 @@ def count(job):
             c["canonical_junctions_ge1"] = sum(1 for j in canon if jc[j] >= 1)
             c["canonical_junctions_ge5"] = sum(1 for j in canon if jc[j] >= 5)
             out[g] = [c[k] for k in COLS]
-    return sample, out
+    return sample, (out, lengths)
 
 
-def init(genes):
-    global _GENES
-    _GENES = genes
+def quantile(hist, q):
+    """value at quantile q of a {bin start: count} histogram (bin midpoint)."""
+    n = sum(hist.values())
+    if not n:
+        return float("nan")
+    acc = 0
+    for b in sorted(hist):
+        acc += hist[b]
+        if acc >= q * n:
+            return b + LBIN / 2
+    return max(hist) + LBIN / 2
+
+
+def length_figure(lengths, samples, sets, path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans",
+                                                                           "DejaVu Sans"], "font.size": 11})
+    fig, axes = plt.subplots(1, len(sets), figsize=(4.3 * len(sets), 4.2), squeeze=False)
+    fig.subplots_adjust(wspace=0.3)
+    kits = list(dict.fromkeys(s.split("_")[0] for s in samples))
+    colors = {k: c for k, c in zip(kits, ["#3188BD", "#EC7B02", "#57B45B", "#8C6BB1"])}
+    for ax, name in zip(axes[0], sets):
+        top = 0
+        for i, s in enumerate(samples):
+            h = lengths[s][name]
+            n = sum(h.values())
+            if not n:
+                ax.text(i, 0, "0", ha="center", va="bottom", fontsize=9)
+                continue
+            q = [quantile(h, x) for x in (0.1, 0.25, 0.5, 0.75, 0.9)]
+            col = colors[s.split("_")[0]]
+            ax.plot([i, i], [q[0], q[4]], color="black", lw=0.8)
+            ax.add_patch(plt.Rectangle((i - 0.32, q[1]), 0.64, q[3] - q[1], facecolor=col, edgecolor="black", lw=0.7))
+            ax.plot([i - 0.32, i + 0.32], [q[2], q[2]], color="black", lw=1.4)
+            ax.text(i, q[4] + 30, "{:.0f}\nn={:,}".format(q[2], n), ha="center", va="bottom", fontsize=8.5)
+            top = max(top, q[4])
+        ax.set_xticks(range(len(samples)))
+        ax.set_xticklabels([s.replace("_", " ") for s in samples], rotation=35, ha="right", rotation_mode="anchor")
+        ax.set_xlim(-0.6, len(samples) - 0.4)
+        ax.set_ylim(0, max(top * 1.25, 500))
+        ax.set_ylabel("Length of supporting reads (nt)")
+        ax.set_title(name, loc="left", fontsize=12, fontweight="bold",
+                     fontstyle="normal" if name == "All panel genes" else "italic")
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+    fig.savefig(path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
+def init(genes, length_genes=()):
+    global _GENES, _LENGTH_GENES
+    _GENES, _LENGTH_GENES = genes, tuple(length_genes)
 
 
 def main():
@@ -164,8 +228,29 @@ def main():
     missing = sorted(set(panel) - set(genes))
     if missing:
         print("panel genes not in the GTF: " + ", ".join(missing))
-    with Pool(min(a.threads, len(jobs)), initializer=init, initargs=(genes,)) as pool:
-        res = dict(pool.map(count, jobs))
+    length_genes = [g for g in a.length_genes.split(",") if g in genes]
+    with Pool(min(a.threads, len(jobs)), initializer=init, initargs=(genes, length_genes)) as pool:
+        both = dict(pool.map(count, jobs))
+    res = {s: v[0] for s, v in both.items()}
+    lengths = {s: v[1] for s, v in both.items()}
+    sets = ["All panel genes"] + length_genes
+    with open(os.path.join(a.outdir, "supporting_read_lengths.tsv"), "w") as fh:
+        fh.write("set\tsample_id\tlength_bin_start\treads\n")
+        for name in sets:
+            for s, _ in jobs:
+                for b in sorted(lengths[s][name]):
+                    fh.write("{}\t{}\t{}\t{}\n".format(name, s, b, lengths[s][name][b]))
+    with open(os.path.join(a.outdir, "supporting_read_length_summary.tsv"), "w") as fh:
+        fh.write("set\tsample_id\treads\tq10\tq25\tmedian\tq75\tq90\tpercent_ge_1kb\n")
+        for name in sets:
+            for s, _ in jobs:
+                h = lengths[s][name]
+                n = sum(h.values())
+                kb = sum(v for b, v in h.items() if b >= 1000)
+                fh.write("\t".join([name, s, str(n)] + ["{:.0f}".format(quantile(h, x)) if n else "NA" for x in
+                                                        (0.1, 0.25, 0.5, 0.75, 0.9)] +
+                                   ["{:.1f}".format(kb / n * 100) if n else "NA"]) + "\n")
+    length_figure(lengths, [s for s, _ in jobs], sets, os.path.join(a.outdir, "supporting_read_lengths.png"))
     with open(os.path.join(a.outdir, "panel_junction_counts.tsv"), "w") as fh:
         fh.write("gene\tsample_id\t" + "\t".join(COLS) + "\n")
         for g in sorted(genes):
